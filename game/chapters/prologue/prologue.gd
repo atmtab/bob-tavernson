@@ -19,6 +19,7 @@ var basin_placed := false
 func _ready() -> void:
 	super()
 	book = ScriptBook.new(DIR + "dialogue.txt")
+	voice_dir = DIR + "voice/"
 	room.build(DIR + "tavern.json")
 	_place_people()
 	_place_spots()

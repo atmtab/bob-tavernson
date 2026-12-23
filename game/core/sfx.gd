@@ -5,6 +5,34 @@ const DIR := "res://game/audio/"
 
 var _cache := {}
 var _loops := {}
+var _voice := AudioStreamPlayer.new()
+
+
+func _ready() -> void:
+	add_child(_voice)
+
+
+## Озвученная реплика. Возвращает её длину или 0, если записи нет.
+func speak(path: String) -> float:
+	hush()
+	if path == "" or not ResourceLoader.exists(path):
+		return 0.0
+	_voice.stream = load(path)
+	_voice.play()
+	_duck(true)
+	return _voice.stream.get_length()
+
+
+func hush() -> void:
+	_voice.stop()
+	_duck(false)
+
+
+## Под голосом музыка и гул зала становятся тише.
+func _duck(on: bool) -> void:
+	for player: AudioStreamPlayer in _loops.values():
+		var level: float = player.get_meta("level")
+		player.create_tween().tween_property(player, "volume_db", level - (6.0 if on else 0.0), 0.25)
 
 
 func play(sound: String, volume_db := 0.0, pitch := 1.0) -> void:
@@ -29,6 +57,7 @@ func loop(sound: String, volume_db := 0.0, fade := 1.0) -> void:
 	else:
 		player.stream.loop = true
 	player.volume_db = -50.0
+	player.set_meta("level", volume_db)
 	add_child(player)
 	player.play()
 	_loops[sound] = player

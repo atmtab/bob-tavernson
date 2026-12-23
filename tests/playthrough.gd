@@ -14,6 +14,7 @@ var shot_id := 0
 var shot_timer := 0.0
 var cooldown := 0
 var pending := false
+var voiced := 0
 
 
 func _ready() -> void:
@@ -38,7 +39,7 @@ func _process(delta: float) -> void:
 	if main._waiting:
 		if step >= ORDER.size():
 			set_process(false)
-			print("ПРОЙДЕНО, шагов: ", step)
+			print("ПРОЙДЕНО, шагов: ", step, ", реплик: ", seen.size(), ", с голосом: ", voiced)
 			_shot("end")
 			await get_tree().create_timer(0.5).timeout
 			get_tree().quit(0)
@@ -59,6 +60,7 @@ func _process(delta: float) -> void:
 			var text: String = ui._master_text.text if ui._master.visible else ui._box_text.text
 			if not seen.has(text):
 				seen[text] = true
+				voiced += int(Sfx._voice.playing)
 				_shot("say")
 				idle = 0.0
 			_key(KEY_E)

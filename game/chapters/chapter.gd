@@ -11,6 +11,7 @@ var bob: Actor
 var cast := {} # имя -> Actor
 var spots: Array[Hotspot] = []
 var book: ScriptBook
+var voice_dir := "" # папка с записями: сцена_номер.ogg
 var control := false # игрок управляет Бобом
 var no_roll := 0 # сколько дел удалось без броска
 
@@ -67,13 +68,15 @@ func remove_spot(id: String) -> void:
 
 ## Проиграть сцену из файла реплик. Камера смотрит на говорящего.
 func talk(scene: String) -> void:
-	for line in book.lines(scene):
+	var lines := book.lines(scene)
+	for i in lines.size():
+		var line: Array = lines[i]
 		var actor: Actor = cast.get(line[0])
 		if actor:
 			_focus = actor
 			if actor != bob and bob:
 				bob.look_at_cell(actor.cell)
-		await ui.say(line[0], line[1], line[2])
+		await ui.say(line[0], line[1], line[2], "%s%s_%02d.ogg" % [voice_dir, scene, i + 1])
 	_focus = null
 
 

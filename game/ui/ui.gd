@@ -70,7 +70,8 @@ func _ready() -> void:
 
 # --- Реплики ---------------------------------------------------------------
 
-func say(who: String, mood: String, text: String) -> void:
+## voice: путь к записи реплики. Без записи текст печатается со стуком.
+func say(who: String, mood: String, text: String, voice := "") -> void:
 	busy = true
 	hide_prompt()
 	text = text.replace("…", "...") # в шрифте многоточие висит посередине строки
@@ -91,8 +92,9 @@ func say(who: String, mood: String, text: String) -> void:
 		_master.visible = false
 		pitch = person[1]
 	_place()
-	await _type(label, pitch)
+	await _type(label, pitch, Sfx.speak(voice))
 	await _advance
+	Sfx.hush()
 	_box.visible = false
 	_master.visible = false
 	busy = false
@@ -139,20 +141,22 @@ func _select(index: int) -> void:
 			_choices.get_child(i).add_theme_stylebox_override(state, style)
 
 
-func _type(label: Label, pitch: float) -> void:
+func _type(label: Label, pitch: float, voiced: float) -> void:
 	_box_more.visible = false
 	_typing = label
 	label.visible_characters = 0
 	var total := label.text.length()
 	var shown := 0.0
 	var last := 0
+	# С голосом текст идёт ровно и заканчивается чуть раньше речи.
+	var pace := clampf(voiced * 0.85 / maxf(1.0, total), 0.012, 0.09) if voiced > 0.0 else LETTER_TIME
 	while label.visible_characters < total and _typing == label:
 		await get_tree().process_frame
 		var i := label.visible_characters
-		var slow := 7.0 if i > 0 and label.text[i - 1] in ".?!" else 1.0
-		shown += get_process_delta_time() / (LETTER_TIME * slow)
+		var slow := 7.0 if voiced == 0.0 and i > 0 and label.text[i - 1] in ".?!" else 1.0
+		shown += get_process_delta_time() / (pace * slow)
 		label.visible_characters = mini(total, int(shown))
-		if label.visible_characters - last >= 3:
+		if voiced == 0.0 and label.visible_characters - last >= 3:
 			last = label.visible_characters
 			Sfx.play("blip", -12.0, pitch * randf_range(0.94, 1.06))
 	label.visible_characters = -1
