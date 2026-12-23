@@ -18,6 +18,14 @@ mkdir -p export/web && godot --headless --path . --import && godot --headless --
 
 Нужны шаблоны экспорта той же версии Godot. Папку `export/web` надо открывать через веб-сервер, например `python3 -m http.server -d export/web`. С диска браузер игру не запустит. Для ссылки на claude.ai сборку готовит `tools/pack_for_link.py`.
 
+### Публикация на Cloudflare
+
+```
+python3 tools/pack_for_cloudflare.py export/web export/cloudflare && npx wrangler deploy
+```
+
+Cloudflare не принимает файлы больше 25 МиБ, поэтому скрипт режет `index.wasm` на части, а страница склеивает их при загрузке. Перед первой публикацией нужен вход: `npx wrangler login`.
+
 ### Проверка
 
 ```
