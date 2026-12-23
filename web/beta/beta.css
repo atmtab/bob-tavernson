@@ -1,0 +1,32 @@
+@font-face { font-family: Tavernson; src: url(tavernson_pixel.ttf); font-display: swap; }
+#beta, #beta-tab { --ink: #3b2417; --paper: #fdf1d3; --gold: #f2c14e; --night: #170f17; --rust: #a13d2d;
+	font: 16px/1.45 system-ui, sans-serif; color: var(--ink); touch-action: auto; }
+#beta h2 { font-family: Tavernson, monospace; -webkit-font-smoothing: none; }
+#beta-tab { position: fixed; left: 0; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; padding: 14px 8px;
+	font-size: 15px; line-height: 1; border: 2px solid var(--ink); border-left: 0; background: var(--paper); cursor: pointer; opacity: .8; }
+#beta-tab:hover, #beta-tab:focus-visible, #beta-tab.ask { opacity: 1; background: var(--gold); }
+#beta { box-sizing: border-box; width: min(480px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; margin: auto;
+	padding: 22px 24px; border: 2px solid var(--ink); outline: 4px solid var(--gold); outline-offset: -8px; background: var(--paper); }
+#beta::backdrop { background: rgb(23 15 23 / .72); }
+#beta [hidden] { display: none; }
+#beta h2 { margin: 0 0 10px; font-size: 24px; line-height: 1.2; font-weight: 400; color: var(--rust); }
+#beta p { margin: 0 0 14px; }
+#beta .small { font-size: 13.5px; color: #6b4a34; }
+#beta .error { min-height: 1.45em; margin: 0 0 8px; color: var(--rust); font-weight: 600; }
+#beta label { display: block; margin: 0 0 12px; }
+#beta input:not([type=radio]), #beta textarea { box-sizing: border-box; display: block; width: 100%; margin-top: 4px; padding: 9px 10px;
+	font: inherit; color: var(--ink); background: #fffaf0; border: 2px solid #b0713a; border-radius: 0; resize: vertical; }
+#beta .row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+#beta button { padding: 11px 16px; font: inherit; font-size: 15px; line-height: 1.2; color: var(--ink); background: transparent; border: 2px solid var(--ink); cursor: pointer; }
+#beta .main { background: var(--gold); }
+#beta .row button:hover { background: #ffd876; }
+#beta button:disabled { opacity: .5; cursor: wait; }
+#beta .link { padding: 0; border: 0; font: inherit; text-decoration: underline; color: var(--rust); }
+#beta :focus-visible, #beta label:has(:focus-visible) span { outline: 3px solid #3d6fa8; outline-offset: 1px; }
+#beta fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 14px; padding: 0; border: 0; }
+#beta legend { margin-bottom: 4px; padding: 0; }
+#beta fieldset label { position: relative; margin: 0; }
+#beta fieldset input { position: absolute; opacity: 0; inset: 0; margin: 0; }
+#beta fieldset span { display: block; padding: 11px 12px; font-size: 15px; line-height: 1; border: 2px solid #b0713a; background: #fffaf0; cursor: pointer; }
+#beta fieldset :checked + span { background: var(--gold); border-color: var(--ink); }
+#beta output { font-size: 14px; margin-left: 4px; }

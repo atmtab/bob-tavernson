@@ -53,7 +53,11 @@ window.fetch = async (url, init) => {
 html = (src / "index.html").read_text()
 tag = '<script src="index.js"></script>'
 assert tag in html
-(out / "index.html").write_text(html.replace(tag, glue + tag))
+# Бета-тест есть только на сайте: его серверу негде жить в остальных сборках.
+(out / "index.html").write_text(html.replace(tag, glue + '<script src="beta.js"></script>\n' + tag))
+root = pathlib.Path(__file__).resolve().parent.parent
+for name in ("web/beta/beta.js", "web/beta/beta.css", "web/beta/beta.html", "game/fonts/tavernson_pixel.ttf"):
+    shutil.copy(root / name, out / pathlib.Path(name).name)
 
 for file in out.iterdir():
     assert file.stat().st_size <= LIMIT, f"{file.name} больше 25 МиБ"

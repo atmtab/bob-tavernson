@@ -77,6 +77,8 @@ func remove_spot(id: String) -> void:
 ## Проиграть сцену из файла реплик. Камера смотрит на говорящего.
 func talk(scene: String) -> void:
 	var lines := book.lines(scene)
+	if not lines.is_empty():
+		Beta.scene(scene, "%s: %s" % [lines[0][0], lines[0][2]])
 	for i in lines.size():
 		var line: Array = lines[i]
 		var actor: Actor = cast.get(line[0])

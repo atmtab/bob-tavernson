@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Бета-тест: Боб Тавернсон</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face { font-family: Tavernson; src: url(tavernson_pixel.ttf); }
+:root { --ink: #3b2417; --soft: #6b4a34; --paper: #fdf1d3; --sheet: #fffaf0; --line: #dcc296; --gold: #f2c14e; --rust: #a13d2d; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.45 system-ui, sans-serif; }
+main { max-width: 1120px; margin: auto; padding: 28px 20px 60px; }
+h1, h2 { font-family: Tavernson, monospace; font-weight: 400; margin: 0; color: var(--rust); -webkit-font-smoothing: none; }
+h1 { font-size: 36px; line-height: 1.1; } h2 { font-size: 24px; margin: 40px 0 12px; }
+header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px; }
+button, select, input { font: inherit; color: inherit; background: var(--sheet); border: 2px solid var(--ink); padding: 7px 12px; border-radius: 0; }
+button { cursor: pointer; } button:hover { background: var(--gold); }
+:focus-visible { outline: 3px solid #3d6fa8; outline-offset: 1px; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.soft { color: var(--soft); font-size: 14px; }
+.sum { margin: 16px 0 0; font-size: 18px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--sheet); font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; font-size: 14px; color: var(--soft); white-space: nowrap; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+.track { position: relative; min-width: 180px; height: 18px; background: var(--line); }
+.track i { position: absolute; inset: 0 auto 0 0; background: #c9954a; } .track i + i { background: var(--rust); }
+.key { display: inline-block; width: 12px; height: 12px; margin: 0 5px 0 12px; vertical-align: -1px; }
+.quote { max-width: 380px; font-size: 14px; color: var(--soft); overflow-wrap: anywhere; }
+.name { overflow-wrap: anywhere; min-width: 120px; }
+.note { background: var(--sheet); border-bottom: 1px solid var(--line); padding: 14px 16px; display: grid; gap: 6px; }
+.note.done { opacity: .55; }
+.note p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 75ch; }
+.top { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.top b { font-weight: 600; }
+.note button, td button { padding: 3px 9px; border-width: 1px; font-size: 14px; }
+.note .top button { margin-left: auto; }
+.empty { background: var(--sheet); padding: 18px 16px; margin: 0; }
+#gate { max-width: 440px; margin: 15vh auto; padding: 0 20px; } #gate input { width: 100%; margin: 10px 0; }
+#error { color: var(--rust); font-weight: 600; }
+</style>
+</head>
+<body>
+<form id="gate" hidden>
+	<h1>Бета-тест</h1>
+	<p>Эта дверь как раз заперта. Откройте её ссылкой с ключом или вставьте ключ сюда.</p>
+	<label>Ключ <input name="key" type="password" autocomplete="off" required></label>
+	<button>Открыть</button>
+</form>
+<main hidden>
+	<header>
+		<div><h1>Бета-тест</h1><div class="soft" id="when"></div></div>
+		<div class="tools"><button id="refresh">Обновить</button><button id="csv-testers">Тестеры в CSV</button><button id="csv-feedback">Отзывы в CSV</button></div>
+	</header>
+	<p class="sum" id="sum"></p>
+	<section>
+		<h2>Докуда доходят</h2>
+		<p class="soft">Доля от всех тестеров:<span class="key" style="background:#c9954a"></span>начали<span class="key" style="background:var(--rust)"></span>прошли</p>
+		<div class="scroll" id="funnel"></div>
+	</section>
+	<section>
+		<h2>Отзывы</h2>
+		<div class="tools" style="margin-bottom:12px">
+			<select id="kind" aria-label="Вид отзыва"></select>
+			<select id="state" aria-label="Состояние"><option value="new">Не разобранные</option><option value="all">Все</option></select>
+		</div>
+		<div id="feedback"></div>
+	</section>
+	<section><h2>Тестеры</h2><div class="scroll" id="testers"></div></section>
+</main>
+<p id="error" role="alert" style="text-align:center"></p>
+<script>
+const KINDS = { bug: 'Сломалось', idea: 'Идея', praise: 'Понравилось', other: 'Другое' };
+const $ = (q) => document.querySelector(q);
+// Всё, что написали тестеры, попадает на страницу только как текст.
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const when = (t) => new Date(t).toLocaleString('ru', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const time = (s) => (s < 60 ? 'меньше минуты' : s < 3600 ? `${Math.round(s / 60)} мин` : `${Math.floor(s / 3600)} ч ${Math.round(s % 3600 / 60)} мин`);
+const browser = (d) => {
+	const size = d.split(',')[0];
+	const app = /Edg\//.test(d) ? 'Edge' : /YaBrowser/.test(d) ? 'Яндекс' : /OPR\//.test(d) ? 'Opera' : /Firefox/.test(d) ? 'Firefox' : /Chrome/.test(d) ? 'Chrome' : /Safari/.test(d) ? 'Safari' : 'браузер неизвестен';
+	return `${app}${/Mobi|Android/.test(d) ? ', телефон' : ''}, ${size}`;
+};
+let key = '', data;
+try { key = localStorage.getItem('bob-beta-key') || ''; } catch { /* закрытое окно */ }
+if (location.hash.length > 1) { key = location.hash.slice(1); history.replaceState(null, '', location.pathname); }
+
+const api = async (path, body) => {
+	const answer = await fetch('/api/admin/' + path, { headers: { Authorization: 'Bearer ' + key }, ...(body && { method: 'POST', body: JSON.stringify(body) }) });
+	if (answer.status === 401) { $('main').hidden = true; $('#gate').hidden = false; throw new Error('Ключ не подошёл'); }
+	if (!answer.ok) throw new Error('Сервер ответил ошибкой ' + answer.status);
+	return answer.json();
+};
+const attempt = async (action) => {
+	$('#error').textContent = '';
+	try { await action(); } catch (e) { $('#error').textContent = e.message; }
+};
+const load = () => attempt(async () => {
+	data = await api('data');
+	try { localStorage.setItem('bob-beta-key', key); } catch { /* закрытое окно */ }
+	$('#gate').hidden = true; $('main').hidden = false;
+	draw();
+});
+
+const nameOf = (id) => data.testers.find((t) => t.id === id)?.name ?? 'Без записи';
+const stopped = (t) => {
+	if (t.chapter === null) return ['Ещё не начинал играть', ''];
+	const done = data.chapters.some((c) => c.tester === t.id && c.chapter === t.chapter && c.finished);
+	return [t.title + (done ? ' (эту часть уже проходил)' : ''), t.line];
+};
+const passed = (t) => data.chapters.filter((c) => c.tester === t.id && c.finished).length;
+
+function draw() {
+	const { testers, feedback, chapters } = data;
+	$('#when').textContent = 'Обновлено ' + when(data.now);
+	const week = testers.filter((t) => data.now - t.seen < 7 * 864e5).length;
+	const rated = feedback.filter((f) => f.rating);
+	$('#sum').textContent = `Тестеров: ${testers.length}, за неделю заходили: ${week}. Отзывов: ${feedback.length}, не разобрано: ${feedback.filter((f) => !f.done).length}. `
+		+ (rated.length ? `Средняя оценка: ${(rated.reduce((s, f) => s + f.rating, 0) / rated.length).toFixed(1).replace('.', ',')} из 5.` : 'Оценок пока нет.');
+
+	const parts = new Map();
+	for (const c of chapters) {
+		const p = parts.get(c.chapter) || { title: c.title, started: 0, finished: 0 };
+		p.started++; p.finished += c.finished ? 1 : 0;
+		parts.set(c.chapter, p);
+	}
+	const share = (n) => `${100 * n / testers.length}%`;
+	$('#funnel').replaceChildren(parts.size ? el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'Часть'), el('th', {}, ''), el('th', { className: 'num' }, 'Начали'), el('th', { className: 'num' }, 'Прошли'))),
+		el('tbody', {}, ...[...parts].sort((a, b) => a[0] - b[0]).map(([, p]) => {
+			const a = el('i'), b = el('i');
+			a.style.width = share(p.started); b.style.width = share(p.finished);
+			return el('tr', {}, el('td', {}, p.title), el('td', { style: 'width:45%' }, el('div', { className: 'track' }, a, b)),
+				el('td', { className: 'num' }, String(p.started)), el('td', { className: 'num' }, String(p.finished)));
+		}))) : el('p', { className: 'empty' }, 'Ещё никто не начинал. Стулья свободны.'));
+
+	const list = feedback.filter((f) => ($('#kind').value === 'all' || f.kind === $('#kind').value) && ($('#state').value === 'all' || !f.done));
+	$('#feedback').replaceChildren(...(list.length ? list.map((f) => el('article', { className: 'note' + (f.done ? ' done' : '') },
+		el('div', { className: 'top' }, el('b', {}, KINDS[f.kind]), ...(f.rating ? [el('span', {}, `Оценка ${f.rating} из 5`)] : []), el('span', {}, nameOf(f.tester)), el('span', { className: 'soft' }, when(f.created)),
+			el('button', { onclick: () => attempt(async () => { await api('done', { id: f.id, done: !f.done }); f.done = f.done ? 0 : 1; draw(); }) }, f.done ? 'Вернуть' : 'Разобрано')),
+		...(f.text ? [el('p', {}, f.text)] : []),
+		el('div', { className: 'soft' }, [f.title, f.line && `«${f.line}»`, browser(f.device)].filter(Boolean).join(' · '))))
+		: [el('p', { className: 'empty' }, feedback.length ? 'Здесь пусто: всё разобрано или скрыто фильтром.' : 'Отзывов пока нет.')]));
+
+	$('#testers').replaceChildren(testers.length ? el('table', {}, el('thead', {}, el('tr', {}, ...['Кто', 'Где сейчас', 'Пройдено', 'В игре', 'Заходил', ''].map((h) => el('th', {}, h)))),
+		el('tbody', {}, ...testers.map((t) => {
+			const [where, line] = stopped(t);
+			const remove = el('button', { onclick: () => {
+				if (remove.dataset.sure) return attempt(async () => { await api('forget', { id: t.id }); await load(); });
+				remove.dataset.sure = '1'; remove.textContent = 'Точно стереть с отзывами?';
+				setTimeout(() => { delete remove.dataset.sure; remove.textContent = 'Стереть'; }, 4000);
+			} }, 'Стереть');
+			return el('tr', {}, el('td', { className: 'name' }, t.name, el('div', { className: 'soft' }, t.email), el('div', { className: 'soft' }, browser(t.device))),
+				el('td', {}, where, el('div', { className: 'quote' }, line)), el('td', { className: 'num' }, String(passed(t))),
+				el('td', { className: 'num' }, time(t.seconds)), el('td', { className: 'num' }, when(t.seen)), el('td', {}, remove));
+		}))) : el('p', { className: 'empty' }, 'Пока никто не записался.'));
+}
+
+const csv = (file, rows) => {
+	// Апостроф не даёт таблице принять чужой текст за формулу.
+	const cell = (v) => { const s = String(v ?? ''); return '"' + (/^[=+\-@\t\r]/.test(s) ? "'" + s : s).replaceAll('"', '""') + '"'; };
+	const url = URL.createObjectURL(new Blob(['\ufeff' + rows.map((r) => r.map(cell).join(';')).join('\r\n')], { type: 'text/csv' }));
+	el('a', { href: url, download: file }).click();
+	setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+const stamp = (t) => new Date(t).toLocaleString('ru');
+$('#csv-testers').onclick = () => csv('testery.csv', [['Имя', 'Почта', 'Записался', 'Заходил', 'Минут в игре', 'Частей пройдено', 'Где сейчас', 'Реплика', 'Устройство'],
+	...data.testers.map((t) => [t.name, t.email, stamp(t.created), stamp(t.seen), Math.round(t.seconds / 60), passed(t), ...stopped(t), t.device])]);
+$('#csv-feedback').onclick = () => csv('otzyvy.csv', [['Когда', 'Кто', 'Вид', 'Оценка', 'Отзыв', 'Часть', 'Сцена', 'Реплика', 'Устройство', 'Разобрано'],
+	...data.feedback.map((f) => [stamp(f.created), nameOf(f.tester), KINDS[f.kind], f.rating, f.text, f.title, f.scene, f.line, f.device, f.done ? 'да' : 'нет'])]);
+$('#kind').append(el('option', { value: 'all' }, 'Все виды'), ...Object.entries(KINDS).map(([value, word]) => el('option', { value }, word)));
+$('#kind').onchange = $('#state').onchange = () => draw();
+$('#refresh').onclick = load;
+$('#gate').onsubmit = (e) => { e.preventDefault(); key = e.target.key.value.trim(); load(); };
+if (key) load(); else $('#gate').hidden = false;
+</script>
+</body>
+</html>

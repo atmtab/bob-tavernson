@@ -1,7 +1,13 @@
 {
-	// Публичная страница игры: только статические файлы, без серверного кода.
+	// Страница игры и сервер бета-теста: регистрация, прогресс, отзывы.
 	"name": "bob-tavernson",
+	"main": "server/worker.js",
 	"compatibility_date": "2026-12-01",
 	"workers_dev": true,
-	"assets": {"directory": "export/cloudflare"}
+	// Сервер вызывается только для /api, всё остальное отдаётся как файлы.
+	"assets": {"directory": "export/cloudflare", "run_worker_first": ["/api/*"]},
+	"durable_objects": {"bindings": [{"name": "BETA", "class_name": "Beta"}]},
+	"migrations": [{"tag": "v1", "new_sqlite_classes": ["Beta"]}],
+	// Здесь только отпечаток ключа от страницы /beta. Сам ключ случайный, 256 бит, в репозиторий его класть нельзя.
+	"vars": {"ADMIN_KEY_SHA256": "4d0ad975a81f25f3dd6a7625527bc1eac2a06f729907315c6844639a41d374b5"}
 }
