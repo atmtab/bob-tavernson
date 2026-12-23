@@ -21,6 +21,7 @@ func _ready() -> void:
 	RenderingServer.set_default_clear_color(GameUI.NIGHT)
 	get_window().size_changed.connect(_fit)
 	_fit()
+	Beta.connect_page()
 	while true:
 		await _play_once()
 
@@ -48,7 +49,9 @@ func _play_once() -> void:
 	Story.open_bookmark(from)
 	for i in range(from, chapters.size()):
 		Story.bookmark(i)
+		Beta.chapter_started(i, chapters[i][0])
 		var deeds := await _play(chapters[i][1].new())
+		Beta.chapter_finished()
 		ui.reset()
 		await ui.card(_end_card(i, deeds), 0.5)
 		await _any_key()

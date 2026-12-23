@@ -61,6 +61,7 @@ func _ready() -> void:
 	for i in range(from, mini(upto + 1, chapters.size())):
 		order += chapters[i]
 	Engine.time_scale = 6.0
+	Beta.enabled = false
 	main = load("res://game/main.tscn").instantiate()
 	add_child(main)
 
