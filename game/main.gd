@@ -7,6 +7,9 @@ var chapters := [
 	["Пролог. Вы сидите в таверне", Prologue],
 	["Глава 1. Там были огурцы", Chapter1],
 	["Глава 2. Нижние Завязки", Chapter2],
+	["Глава 3. Квантовый огр", Chapter3],
+	["Глава 4. Что ты делаешь, Боб?", Chapter4],
+	["Эпилог. Ручка", Epilogue],
 ]
 
 var ui: GameUI
@@ -35,7 +38,8 @@ func _play_once() -> void:
 	ui.set_dark(true)
 	ui.card([
 		["Стул свободен", 24, GameUI.GOLD],
-		["Нажмите любую клавишу, чтобы сесть", 12, GameUI.PAPER]], 0.4)
+		["Нажмите любую клавишу, чтобы сесть", 12, GameUI.PAPER],
+		["Звуки и голоса: elevenlabs.io", 12, Color(GameUI.PAPER, 0.5)]], 0.4)
 	await _any_key()
 	Sfx.play("knock", -6.0, 0.8)
 	ui.clear_card()
@@ -71,7 +75,21 @@ func _end_card(index: int, deeds: int) -> Array:
 				"Собака: " + ("целая" if Story.has("dog") else "половина"),
 				"Крысы: " + ("с договором" if Story.has("rats") else "бастуют"), "Героев на ногах: 2 из 4"]
 			next = "Любая клавиша: спуститься ещё раз"
-	var out := [["Конец пролога" if index == 0 else "Конец главы %d" % index, 24, GameUI.GOLD]]
+		3:
+			rows = ["Огурцы: есть!", "Драконов в бутылке: 1",
+				"Злодей: " + ("дослушан" if Story.has("overlord") else "обижен"), "Героев на ногах: 0 из 4"]
+			next = "Любая клавиша: подняться в таверну"
+		4:
+			var kind: String = {"help": "Трактирщик", "craft": "Плотник", "talk": "Переговорщик",
+				"brawl": "Вышибала"}.get(Story.flags.get("class", ""), "")
+			rows = ["Огурцы: доставлены", "Лист: " + ("подписан. %s, 1 уровень" % kind if Story.has("signed") else "под ковриком"),
+				"Дракон: " + ("на свободе" if Story.has("dragon_free") else "в бутылке")]
+			next = "Любая клавиша: дождаться утра"
+		5:
+			rows = ["Дверей взломано: 0. Открыто: 2", "Сделано без броска: " + ("почти всё" if Story.has("signed") else "всё"),
+				"Продолжение следует за Ширмой"]
+	var title: String = {0: "Конец пролога", 5: "Конец первого акта"}.get(index, "Конец главы %d" % index)
+	var out := [[title, 24, GameUI.GOLD]]
 	for text in rows:
 		out.append([text, 12, GameUI.PAPER])
 	if index == chapters.size() - 1:

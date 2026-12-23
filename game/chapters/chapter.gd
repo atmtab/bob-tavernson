@@ -16,8 +16,10 @@ var voice_dir := "" # папка с записями: сцена_номер.ogg
 var control := false # игрок управляет Бобом
 var no_roll := 0 # сколько дел удалось без броска
 
+var voices := {} # кто говорит, но не ходит: имя -> узел, на который смотрит камера
 var followers := {} # имя -> [облик, отставание]: идут следом за Бобом
 
+var safe_spots: Array[Vector2] = [] # где сейчас не достанет огонь
 var _leaving := false # из комнаты уже уходят, управление не возвращать
 
 var _focus: Node2D
@@ -82,6 +84,8 @@ func talk(scene: String) -> void:
 			_focus = actor
 			if actor != bob and bob:
 				bob.look_at_cell(actor.cell)
+		elif voices.has(line[0]):
+			_focus = voices[line[0]]
 		var voice := "%s%s_%02d.ogg" % [voice_dir, scene, i + 1] if voice_dir != "" else ""
 		await ui.say(line[0], line[1], line[2], voice)
 	_focus = null
@@ -189,6 +193,11 @@ func title_card(number: String, title: String) -> void:
 	ui.clear_card()
 
 
+func clear_safe() -> void:
+	safe_spots.clear()
+	room.clear_marks()
+
+
 func focus(node: Node2D) -> void:
 	_focus = node
 
@@ -268,6 +277,12 @@ func _see_through() -> void:
 		var area := Rect2(node.position + node.offset, node.region_rect.size)
 		var behind := bob.position.y < node.position.y and area.has_point(bob.position - Vector2(0, 14))
 		node.modulate.a = move_toward(node.modulate.a, 0.35 if behind else 1.0, 0.08)
+	# Огр крупный и часто заслоняет Боба.
+	if cast.has("ГУСТАВ"):
+		var ogre: Actor = cast["ГУСТАВ"]
+		var gap := ogre.position - bob.position
+		var hides := gap.y > 0.0 and gap.y < 62.0 and absf(gap.x) < 40.0 and control
+		ogre.modulate.a = move_toward(ogre.modulate.a, 0.55 if hides else 1.0, 0.08)
 
 
 func _walk_by_keys(delta: float) -> void:

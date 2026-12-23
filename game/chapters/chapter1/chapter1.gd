@@ -254,6 +254,7 @@ func _stool() -> void:
 		done_without_roll()
 	else:
 		Story.flags["stool"] = "dead"
+		Story.deed("brawl")
 		await talk("stool_show")
 		var stool: Actor = cast["ТАБУРЕТ"]
 		await move_actor("АЛЬДЕБРАНД", room.path(cast["АЛЬДЕБРАНД"].cell, room.stand_near(stool.cell, cast["АЛЬДЕБРАНД"].cell, 1.0)), "se")

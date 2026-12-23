@@ -1,0 +1,77 @@
+{
+ "size": [
+  9,
+  8
+ ],
+ "floor": [
+  "dungeon_floor_0",
+  "dungeon_floor_1",
+  "dungeon_floor_0",
+  "dungeon_floor_2",
+  "dungeon_floor_0",
+  "dungeon_floor_moss",
+  "dungeon_floor_0"
+ ],
+ "wall_ne": "wall_dungeon_ne",
+ "wall_nw": "wall_dungeon_nw",
+ "walls_ne": {
+  "7": "wall_dungeon_arch_ne",
+  "1": "wall_dungeon_torch_blue_ne",
+  "5": "wall_dungeon_torch_blue_ne",
+  "6": "wall_dungeon_cracked_ne"
+ },
+ "walls_nw": {
+  "5": "wall_dungeon_arch_nw",
+  "2": "wall_dungeon_wallpaper_nw"
+ },
+ "tiles": {
+  "5,5": "dungeon_floor_pantry"
+ },
+ "props": [
+  {
+   "name": "villain_mirror",
+   "at": [
+    3.4,
+    0.8
+   ],
+   "block": [
+    0.3,
+    0.25
+   ],
+   "id": "mirror"
+  },
+  {
+   "name": "brazier_blue",
+   "at": [
+    1.6,
+    1
+   ],
+   "block": [
+    0.25,
+    0.25
+   ]
+  },
+  {
+   "name": "brazier_blue",
+   "at": [
+    5.2,
+    1
+   ],
+   "block": [
+    0.25,
+    0.25
+   ]
+  },
+  {
+   "name": "rubble",
+   "at": [
+    8.4,
+    7
+   ],
+   "block": [
+    0.3,
+    0.2
+   ]
+  }
+ ]
+}

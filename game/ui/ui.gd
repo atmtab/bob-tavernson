@@ -10,6 +10,7 @@ const INK := Color("#3b2417")
 const PAPER := Color("#fdf1d3")
 const GOLD := Color("#f2c14e")
 const NIGHT := Color(0.09, 0.06, 0.09)
+const BLANK := Color("#fbf7ec") # белый лист, которым становится забытое место
 
 const PEOPLE := {
 	"БОБ": ["bob", 1.0], "НЕЗНАКОМЕЦ": ["stranger", 0.6], "КУЗНЕЦ": ["smith", 0.7],
@@ -20,11 +21,12 @@ const PEOPLE := {
 	"ТАБУРЕТ": ["stool_mimic", 1.7], "СКЕЛЕТ": ["skeleton", 1.05],
 	"ВЕСЫ": ["vesy", 0.95], "ПЕКАРЬ": ["baker", 0.85], "МАРТА": ["marta", 1.3], "АГЛАЯ": ["aglaya", 1.1],
 	"ГВИДО": ["guido", 0.75], "СНОСКИН": ["snoskin", 0.7], "ЗУБЧИК": ["zubchik", 1.6], "НОВИЧОК": ["newbie", 1.3],
+	"ГУСТАВ": ["gustav", 0.45], "МОР’ГХА’РА’ЗУЛ": ["morghrazul", 0.5],
 	"ПОЛСОБАКИ": ["dog_front_half", 1.5], "СОБАКА": ["dog", 1.5], "ЛИСТ": ["character_sheet", 1.8],
 }
 
 var busy := false # открыта реплика или выбор
-var hurried := false # игрок оборвал Мастера на полуслове
+var hurried := false # игрок оборвал говорящего на полуслове
 
 var _root := Control.new()
 var _fade := ColorRect.new()
@@ -51,6 +53,9 @@ var _cards: Control
 var _candles := HBoxContainer.new()
 var _buttons := HBoxContainer.new()
 var _button_keys := {}
+var _boss := VBoxContainer.new()
+var _boss_name: Label
+var _boss_fill := ColorRect.new()
 var _typing: Label
 var _selected := 0
 
@@ -85,7 +90,7 @@ func say(who: String, mood: String, text: String, voice := "") -> void:
 	text = text.replace("…", "...") # в шрифте многоточие висит посередине строки
 	var label := _box_text
 	var pitch := 1.0
-	if who == "МАСТЕР":
+	if who in ["МАСТЕР", "ГОЛОС ИЗДАЛЕКА"]:
 		_master_text.text = text
 		_master.visible = true
 		_box.visible = false
@@ -199,8 +204,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if next and not _choices_panel.visible:
 		get_viewport().set_input_as_handled()
 		if _typing:
-			if _typing == _master_text:
-				hurried = true
+			hurried = true
 			_typing = null # первое нажатие показывает фразу целиком
 		else:
 			_advance.emit()
@@ -357,6 +361,31 @@ func hide_queue() -> void:
 	_queue_title.get_parent().visible = false
 
 
+# --- Полоска большого врага ---------------------------------------------------
+
+func set_boss(title: String, value: float, total: float, color := Color("#cf4f42")) -> void:
+	_boss_name.text = title
+	_boss_fill.color = color
+	_boss_fill.size = Vector2(roundf(_boss.custom_minimum_size.x * clampf(value / total, 0.0, 1.0)), 7)
+	_boss.visible = true
+
+
+func hide_boss() -> void:
+	_boss.visible = false
+
+
+## Вспышка во весь экран.
+func flash(color: Color, time := 1.0) -> void:
+	var rect := ColorRect.new()
+	rect.color = color
+	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(rect)
+	var t := create_tween()
+	t.tween_property(rect, "modulate:a", 0.0, time)
+	t.tween_callback(rect.queue_free)
+
+
 # --- Экран целиком ----------------------------------------------------------
 
 func set_dark(on: bool) -> void:
@@ -373,6 +402,7 @@ func reset() -> void:
 	hide_journal()
 	hide_queue()
 	hide_candles()
+	hide_boss()
 
 
 func fade_to(alpha: float, time: float) -> void:
@@ -399,10 +429,11 @@ func card(lines: Array, time := 0.8) -> void:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.modulate.a = 0.0
 		col.add_child(l)
+	# Один твин на все строки: новый твин из сигнала предыдущего в долгом кадре роняет движок.
+	var t := create_tween()
 	for l in col.get_children():
-		var t := create_tween()
 		t.tween_property(l, "modulate:a", 1.0, time)
-		await t.finished
+	await t.finished
 
 
 func clear_card() -> void:
@@ -440,6 +471,9 @@ func _place() -> void:
 	_buttons.position = Vector2((s.x - _buttons.size.x) / 2.0, s.y - _buttons.size.y - 8.0).round()
 	_candles.position = Vector2(s.x - _candles.size.x - 8.0, s.y - _candles.size.y - 6.0).round()
 	_candles.modulate.a = 0.0 if _box.visible or _choices_panel.visible and s.x < 720.0 else 1.0
+	_boss.reset_size()
+	_boss.position = Vector2((s.x - _boss.size.x) / 2.0, 8).round()
+	_boss.modulate.a = 0.0 if _master.visible else 1.0
 	var q: Control = _queue_title.get_parent()
 	q.reset_size()
 	q.position = Vector2(6, 6)
@@ -595,6 +629,23 @@ func _build_extras() -> void:
 	_candles.add_theme_constant_override("separation", 0)
 	_candles.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_candles)
+	_boss.visible = false
+	_boss.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_boss.custom_minimum_size.x = 300
+	_boss_name = _label("", PAPER)
+	_boss_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_boss_name.add_theme_color_override("font_outline_color", NIGHT)
+	_boss_name.add_theme_constant_override("outline_size", 4)
+	_boss.add_child(_boss_name)
+	var bar := ColorRect.new()
+	bar.color = NIGHT
+	bar.custom_minimum_size = Vector2(300, 9)
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_boss_fill.position = Vector2(0, 1)
+	_boss_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar.add_child(_boss_fill)
+	_boss.add_child(bar)
+	_root.add_child(_boss)
 	_buttons.visible = false
 	_buttons.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_buttons.add_theme_constant_override("separation", 8)

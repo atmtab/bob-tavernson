@@ -1,0 +1,23 @@
+{
+ "size": [
+  42,
+  9
+ ],
+ "background": "#fbf7ec",
+ "floor": [
+  "white_grid"
+ ],
+ "wall_ne": "",
+ "wall_nw": "",
+ "walls_ne": {},
+ "walls_nw": {},
+ "props": [
+  {
+   "name": "screen_ridge",
+   "at": [
+    41.5,
+    1.0
+   ]
+  }
+ ]
+}

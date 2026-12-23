@@ -16,6 +16,14 @@ const CHAPTER2 := ["page10", "stranger", "plan", "elmira", "exit", "cart", "bake
 const ANSWERS := {"Чем заменить огурцы?": 3, "Ворота города. Закрыты.": 0, "Чем закончить забастовку?": 0,
 	"Вдова не отдаёт Люсьена.": 0, "Что подсказать Гвидо?": 2}
 
+
+const CHAPTER3 := ["left", "left", "right", "white", "trick", "ask", "exit", "door", "door", "elmira", "elmira", "door", "exit",
+	"mirror", "exit", "bottle", "cork", "sack", "exit", "jar", "exit"]
+
+const CHAPTER4 := ["guido", "window", "stranger", "fix_mrak", "fix_lucien", "fix_elmira", "fix_aldebrand", "stranger",
+	"stamp", "chair", "ink"]
+const EPILOGUE := ["marta", "white", "snoskin", "gate", "guido", "gate", "screen"]
+
 var order: Array = []
 var from := 0
 var upto := 9
@@ -32,6 +40,9 @@ var shot_timer := 0.0
 var cooldown := 0
 var pending := false
 var voiced := 0
+var lonely := false # никого не просить о помощи в главе 4
+var sign_sheet := true
+var patient := true # не торопить злодея
 
 
 func _ready() -> void:
@@ -42,8 +53,11 @@ func _ready() -> void:
 			"from": from = int(value)
 			"to": upto = int(value)
 			"stool": stool = int(value)
+			"lonely": lonely = value == "1"
+			"sign": sign_sheet = value == "1"
+			"patient": patient = value == "1"
 			"shots": shots = value
-	var chapters := [PROLOGUE, CHAPTER1, CHAPTER2]
+	var chapters := [PROLOGUE, CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4, EPILOGUE]
 	for i in range(from, mini(upto + 1, chapters.size())):
 		order += chapters[i]
 	Engine.time_scale = 6.0
@@ -89,7 +103,7 @@ func _process(delta: float) -> void:
 				_shot("say")
 				idle = 0.0
 			_key(KEY_E)
-		else:
+		elif not (patient and ui._box_name.text.begins_with("МОР’ГХА")):
 			_key(KEY_E)
 		return
 	var ch: Chapter = main.chapter
@@ -102,7 +116,17 @@ func _process(delta: float) -> void:
 	if ch._rest > 0.0 or ui._fade.modulate.a > 0.1 and ch is Prologue:
 		return
 	if ui._buttons.visible:
-		_fight(ch)
+		if ch is Chapter4:
+			_closing(ch)
+		else:
+			_fight(ch)
+		return
+	if not ch.safe_spots.is_empty() and ch.get_spot("bottle") == null:
+		if ch.safe_spots.all(func(at: Vector2): return at.distance_to(ch.bob.cell) > 0.6):
+			ch._click(Iso.to_px(ch.safe_spots[0]))
+			cooldown = 6
+		_shot("safe")
+		idle = 0.0
 		return
 	if step >= order.size():
 		return
@@ -131,8 +155,14 @@ func _choose(title: String) -> void:
 		_key(KEY_1 + from)
 	elif title.begins_with("Табурет"):
 		_key(KEY_1 + stool)
+	elif title.begins_with("Что ты делаешь"):
+		_key(KEY_1 if sign_sheet else KEY_2)
 	elif ANSWERS.has(title):
 		_key(KEY_1 + ANSWERS[title])
+	elif title.begins_with("«Зимой и летом"):
+		var ui: GameUI = main.ui
+		var last := ui._choices.get_child_count() - 2
+		_key(KEY_1 + (last - 1 if main.chapter._heard else asked % 3))
 	elif title.begins_with("А можно"):
 		_key(KEY_1 + asked % 3)
 		asked += 1
@@ -159,6 +189,21 @@ func _fight(ch: Chapter) -> void:
 				cooldown = 6
 				return
 	_key(KEY_F)
+
+
+## Во второй фазе закрытия Боб просит всех по очереди, в четвёртый ход тратит свечу.
+func _closing(ch: Chapter) -> void:
+	idle = 0.0
+	fight_steps += 1
+	_shot("closing")
+	if fight_steps % 5 == 4 and Story.candles > 0:
+		_key(KEY_Q)
+	elif lonely or ch.spots.is_empty():
+		_key(KEY_F)
+	else:
+		var s: Hotspot = ch.spots[fight_steps % ch.spots.size()]
+		ch._click(Iso.to_px(s.cell) - Vector2(0, s.height * 0.4))
+		cooldown = 6
 
 
 func _key(code: Key) -> void:

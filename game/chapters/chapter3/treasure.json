@@ -1,0 +1,164 @@
+{
+ "size": [
+  11,
+  9
+ ],
+ "floor": [
+  "dungeon_floor_0",
+  "dungeon_floor_1",
+  "dungeon_floor_0",
+  "dungeon_floor_2",
+  "dungeon_floor_0",
+  "dungeon_floor_moss",
+  "dungeon_floor_0"
+ ],
+ "wall_ne": "wall_dungeon_ne",
+ "wall_nw": "wall_dungeon_nw",
+ "walls_ne": {
+  "2": "wall_dungeon_torch_blue_ne",
+  "5": "wall_dungeon_wallpaper_ne",
+  "8": "wall_dungeon_torch_blue_ne",
+  "9": "wall_dungeon_broken_ne"
+ },
+ "walls_nw": {
+  "2": "wall_dungeon_torch_blue_nw",
+  "4": "wall_dungeon_wallpaper_nw",
+  "6": "wall_dungeon_arch_nw"
+ },
+ "tiles": {
+  "2,2": "treasure_floor_0",
+  "2,3": "treasure_floor_1",
+  "2,4": "treasure_floor_1",
+  "2,5": "treasure_floor_1",
+  "3,1": "treasure_floor_1",
+  "3,2": "treasure_floor_1",
+  "3,3": "treasure_floor_0",
+  "3,4": "treasure_floor_1",
+  "3,5": "treasure_floor_1",
+  "3,6": "treasure_floor_1",
+  "4,1": "treasure_floor_1",
+  "4,2": "treasure_floor_1",
+  "4,3": "treasure_floor_1",
+  "4,4": "treasure_floor_0",
+  "4,5": "treasure_floor_1",
+  "4,6": "treasure_floor_1",
+  "5,1": "treasure_floor_0",
+  "5,2": "treasure_floor_1",
+  "5,3": "treasure_floor_1",
+  "5,4": "treasure_floor_1",
+  "5,5": "treasure_floor_0",
+  "5,6": "treasure_floor_1",
+  "6,1": "treasure_floor_1",
+  "6,2": "treasure_floor_0",
+  "6,3": "treasure_floor_1",
+  "6,4": "treasure_floor_1",
+  "6,5": "treasure_floor_1",
+  "6,6": "treasure_floor_0",
+  "7,1": "treasure_floor_1",
+  "7,2": "treasure_floor_1",
+  "7,3": "treasure_floor_0",
+  "7,4": "treasure_floor_1",
+  "7,5": "treasure_floor_1",
+  "7,6": "treasure_floor_1",
+  "8,2": "treasure_floor_1",
+  "8,3": "treasure_floor_1",
+  "8,4": "treasure_floor_0",
+  "8,5": "treasure_floor_1"
+ },
+ "props": [
+  {
+   "name": "pedestal_jar_of_fate",
+   "at": [
+    4.4,
+    1.2
+   ],
+   "block": [
+    0.3,
+    0.3
+   ],
+   "id": "jar"
+  },
+  {
+   "name": "gold_pile",
+   "at": [
+    2.6,
+    1.0
+   ],
+   "block": [
+    0.5,
+    0.35
+   ]
+  },
+  {
+   "name": "gold_pile",
+   "at": [
+    6.2,
+    0.8
+   ],
+   "block": [
+    0.5,
+    0.35
+   ]
+  },
+  {
+   "name": "gold_pile",
+   "at": [
+    9.6,
+    2.2
+   ],
+   "block": [
+    0.5,
+    0.35
+   ]
+  },
+  {
+   "name": "gold_pile",
+   "at": [
+    0.9,
+    2.6
+   ],
+   "block": [
+    0.5,
+    0.35
+   ]
+  },
+  {
+   "name": "item_travel_sack",
+   "at": [
+    5.6,
+    1.9
+   ],
+   "id": "sack"
+  },
+  {
+   "name": "wardrobe_destroyed",
+   "at": [
+    9.6,
+    7.9
+   ],
+   "block": [
+    0.4,
+    0.25
+   ]
+  },
+  {
+   "name": "item_bottle_empty",
+   "at": [
+    9.7,
+    6.2
+   ],
+   "id": "bottle"
+  },
+  {
+   "name": "rubble",
+   "at": [
+    0.4,
+    8.2
+   ],
+   "block": [
+    0.3,
+    0.2
+   ]
+  }
+ ]
+}

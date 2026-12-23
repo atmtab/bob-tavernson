@@ -70,6 +70,16 @@ func drop() -> void:
 		_held = null
 
 
+## Нести на себе ещё один спрайт, кроме предмета в руках.
+func carry(item: String, at: Vector2) -> void:
+	if has_node(item):
+		return
+	var node := Art.sprite(item)
+	node.name = item
+	node.position = at
+	add_child(node)
+
+
 ## Застыть, пока не подошла очередь.
 func freeze(on: bool) -> void:
 	_sprite.modulate = Color(0.72, 0.76, 0.95) if on else Color.WHITE

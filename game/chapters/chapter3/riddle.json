@@ -1,0 +1,66 @@
+{
+ "size": [
+  9,
+  8
+ ],
+ "floor": [
+  "dungeon_floor_0",
+  "dungeon_floor_1",
+  "dungeon_floor_0",
+  "dungeon_floor_2",
+  "dungeon_floor_0",
+  "dungeon_floor_moss",
+  "dungeon_floor_0"
+ ],
+ "wall_ne": "wall_dungeon_ne",
+ "wall_nw": "wall_dungeon_nw",
+ "walls_ne": {
+  "4": "wall_dungeon_riddle_door_ne",
+  "2": "wall_dungeon_torch_blue_ne",
+  "6": "wall_dungeon_torch_blue_ne",
+  "7": "wall_dungeon_wallpaper_ne"
+ },
+ "walls_nw": {
+  "3": "wall_dungeon_cracked_nw",
+  "5": "wall_dungeon_arch_nw"
+ },
+ "tiles": {
+  "3,3": "dungeon_floor_pantry",
+  "6,5": "dungeon_floor_pantry"
+ },
+ "props": [
+  {
+   "name": "rubble",
+   "at": [
+    0.3,
+    0.4
+   ],
+   "block": [
+    0.3,
+    0.2
+   ]
+  },
+  {
+   "name": "barrel",
+   "at": [
+    8.3,
+    0.4
+   ],
+   "block": [
+    0.3,
+    0.3
+   ]
+  },
+  {
+   "name": "coffin_shelf_bones",
+   "at": [
+    0.3,
+    7.3
+   ],
+   "block": [
+    0.2,
+    0.2
+   ]
+  }
+ ]
+}

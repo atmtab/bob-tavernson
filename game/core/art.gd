@@ -31,5 +31,8 @@ static func portrait(id: String) -> AtlasTexture:
 	atlas.atlas = load("res://assets/characters/%s/%s.png" % [id, id])
 	var w := minf(28.0, info.cell[0])
 	var h := minf(28.0, info.cell[1])
+	if info.cell[1] > 80: # огр: голова крупная и сидит низко
+		atlas.region = Rect2(info.anchor[0] - 22, 4, 46, 46)
+		return atlas
 	atlas.region = Rect2((info.cell[0] - w) / 2.0, maxf(0.0, info.anchor[1] - 45.0), w, h)
 	return atlas

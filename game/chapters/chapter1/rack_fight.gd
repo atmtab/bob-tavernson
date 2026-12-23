@@ -355,11 +355,7 @@ func _light_goes_out() -> void:
 
 
 func _fireball() -> void:
-	var flash := ColorRect.new()
-	flash.color = Color("#ffb347")
-	flash.set_anchors_preset(Control.PRESET_FULL_RECT)
-	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ch.ui.add_child(flash)
+	ch.ui.flash(Color("#ffb347"))
 	Sfx.play("die_hit", 0.0, 0.7)
 	Sfx.play("pour", -2.0, 0.5)
 	ch.shake(12.0)
@@ -379,9 +375,6 @@ func _fireball() -> void:
 	for id in ["rack"]:
 		if ch.room.props.has(id):
 			ch.room.props[id].modulate = soot
-	var t := ch.create_tween()
-	t.tween_property(flash, "modulate:a", 0.0, 1.1)
-	t.tween_callback(flash.queue_free)
 	await ch.wait(1.3)
 
 
