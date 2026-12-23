@@ -1,0 +1,5671 @@
+[
+{
+"name": "tavern",
+"title": "Пролог. Вы сидите в таверне",
+"background": "#2b1d2a",
+"floor": [
+[
+0,
+0,
+"tavern_floor_0",
+"color"
+],
+[
+0,
+1,
+"tavern_floor_2",
+"color"
+],
+[
+0,
+2,
+"tavern_floor_1",
+"color"
+],
+[
+0,
+3,
+"tavern_floor_0",
+"color"
+],
+[
+0,
+4,
+"tavern_floor_0",
+"color"
+],
+[
+0,
+5,
+"tavern_floor_1",
+"color"
+],
+[
+0,
+6,
+"tavern_floor_0",
+"color"
+],
+[
+0,
+7,
+"tavern_floor_2",
+"color"
+],
+[
+0,
+8,
+"tavern_floor_0",
+"color"
+],
+[
+1,
+0,
+"tavern_floor_0",
+"color"
+],
+[
+1,
+1,
+"tavern_floor_0",
+"color"
+],
+[
+1,
+2,
+"tavern_floor_0",
+"color"
+],
+[
+1,
+3,
+"tavern_floor_0",
+"color"
+],
+[
+1,
+4,
+"tavern_floor_0",
+"color"
+],
+[
+1,
+5,
+"tavern_floor_0",
+"color"
+],
+[
+1,
+6,
+"tavern_floor_0",
+"color"
+],
+[
+1,
+7,
+"tavern_floor_0",
+"color"
+],
+[
+1,
+8,
+"tavern_floor_0",
+"color"
+],
+[
+2,
+0,
+"tavern_floor_0",
+"color"
+],
+[
+2,
+1,
+"tavern_floor_1",
+"color"
+],
+[
+2,
+2,
+"tavern_floor_0",
+"color"
+],
+[
+2,
+3,
+"tavern_floor_0",
+"color"
+],
+[
+2,
+4,
+"tavern_floor_1",
+"color"
+],
+[
+2,
+5,
+"tavern_floor_2",
+"color"
+],
+[
+2,
+6,
+"tavern_floor_0",
+"color"
+],
+[
+2,
+7,
+"tavern_floor_1",
+"color"
+],
+[
+2,
+8,
+"tavern_floor_2",
+"color"
+],
+[
+3,
+0,
+"tavern_floor_0",
+"color"
+],
+[
+3,
+1,
+"tavern_floor_0",
+"color"
+],
+[
+3,
+2,
+"tavern_floor_1",
+"color"
+],
+[
+3,
+3,
+"tavern_floor_0",
+"color"
+],
+[
+3,
+4,
+"tavern_floor_2",
+"color"
+],
+[
+3,
+5,
+"tavern_floor_0",
+"color"
+],
+[
+3,
+6,
+"tavern_floor_0",
+"color"
+],
+[
+3,
+7,
+"tavern_floor_2",
+"color"
+],
+[
+3,
+8,
+"tavern_floor_1",
+"color"
+],
+[
+4,
+0,
+"tavern_floor_0",
+"color"
+],
+[
+4,
+1,
+"tavern_floor_0",
+"color"
+],
+[
+4,
+2,
+"tavern_floor_0",
+"color"
+],
+[
+4,
+3,
+"tavern_floor_0",
+"color"
+],
+[
+4,
+4,
+"tavern_floor_0",
+"color"
+],
+[
+4,
+5,
+"tavern_floor_0",
+"color"
+],
+[
+4,
+6,
+"tavern_floor_0",
+"color"
+],
+[
+4,
+7,
+"tavern_floor_0",
+"color"
+],
+[
+4,
+8,
+"tavern_floor_0",
+"color"
+],
+[
+5,
+0,
+"tavern_floor_0",
+"color"
+],
+[
+5,
+1,
+"tavern_floor_1",
+"color"
+],
+[
+5,
+2,
+"tavern_floor_2",
+"color"
+],
+[
+5,
+3,
+"tavern_floor_0",
+"color"
+],
+[
+5,
+4,
+"tavern_floor_1",
+"color"
+],
+[
+5,
+5,
+"tavern_floor_2",
+"color"
+],
+[
+5,
+6,
+"tavern_floor_0",
+"color"
+],
+[
+5,
+7,
+"tavern_floor_0",
+"color"
+],
+[
+5,
+8,
+"tavern_floor_2",
+"color"
+],
+[
+6,
+0,
+"tavern_floor_0",
+"color"
+],
+[
+6,
+1,
+"tavern_floor_2",
+"color"
+],
+[
+6,
+2,
+"tavern_floor_0",
+"color"
+],
+[
+6,
+3,
+"tavern_floor_0",
+"color"
+],
+[
+6,
+4,
+"tavern_floor_2",
+"color"
+],
+[
+6,
+5,
+"tavern_floor_1",
+"color"
+],
+[
+6,
+6,
+"tavern_floor_0",
+"color"
+],
+[
+6,
+7,
+"tavern_floor_2",
+"color"
+],
+[
+6,
+8,
+"tavern_floor_1",
+"color"
+],
+[
+7,
+0,
+"tavern_floor_0",
+"color"
+],
+[
+7,
+1,
+"tavern_floor_0",
+"color"
+],
+[
+7,
+2,
+"tavern_floor_0",
+"color"
+],
+[
+7,
+3,
+"tavern_floor_0",
+"color"
+],
+[
+7,
+4,
+"tavern_floor_0",
+"color"
+],
+[
+7,
+5,
+"tavern_floor_0",
+"color"
+],
+[
+7,
+6,
+"tavern_floor_0",
+"color"
+],
+[
+7,
+7,
+"tavern_floor_0",
+"color"
+],
+[
+7,
+8,
+"tavern_floor_0",
+"color"
+],
+[
+8,
+0,
+"tavern_floor_0",
+"color"
+],
+[
+8,
+1,
+"tavern_floor_1",
+"color"
+],
+[
+8,
+2,
+"tavern_floor_2",
+"color"
+],
+[
+8,
+3,
+"tavern_floor_0",
+"color"
+],
+[
+8,
+4,
+"tavern_floor_0",
+"color"
+],
+[
+8,
+5,
+"tavern_floor_2",
+"color"
+],
+[
+8,
+6,
+"tavern_floor_0",
+"color"
+],
+[
+8,
+7,
+"tavern_floor_1",
+"color"
+],
+[
+8,
+8,
+"tavern_floor_0",
+"color"
+],
+[
+9,
+0,
+"tavern_floor_0",
+"color"
+],
+[
+9,
+1,
+"tavern_floor_2",
+"color"
+],
+[
+9,
+2,
+"tavern_floor_1",
+"color"
+],
+[
+9,
+3,
+"tavern_floor_0",
+"color"
+],
+[
+9,
+4,
+"tavern_floor_2",
+"color"
+],
+[
+9,
+5,
+"tavern_floor_1",
+"color"
+],
+[
+9,
+6,
+"tavern_floor_0",
+"color"
+],
+[
+9,
+7,
+"tavern_floor_0",
+"color"
+],
+[
+9,
+8,
+"tavern_floor_1",
+"color"
+],
+[
+10,
+0,
+"tavern_floor_0",
+"color"
+],
+[
+10,
+1,
+"tavern_floor_0",
+"color"
+],
+[
+10,
+2,
+"tavern_floor_0",
+"color"
+],
+[
+10,
+3,
+"tavern_floor_0",
+"color"
+],
+[
+10,
+4,
+"tavern_floor_0",
+"color"
+],
+[
+10,
+5,
+"tavern_floor_0",
+"color"
+],
+[
+10,
+6,
+"tavern_floor_0",
+"color"
+],
+[
+10,
+7,
+"tavern_floor_0",
+"color"
+],
+[
+10,
+8,
+"tavern_floor_0",
+"color"
+]
+],
+"walls": [
+[
+0,
+0,
+"wall_tavern_ne",
+"color"
+],
+[
+1,
+0,
+"wall_tavern_ne",
+"color"
+],
+[
+2,
+0,
+"wall_tavern_window_ne",
+"color"
+],
+[
+3,
+0,
+"wall_tavern_ne",
+"color"
+],
+[
+4,
+0,
+"wall_tavern_brace_ne",
+"color"
+],
+[
+5,
+0,
+"wall_tavern_ne",
+"color"
+],
+[
+6,
+0,
+"wall_tavern_ne",
+"color"
+],
+[
+7,
+0,
+"wall_tavern_ne",
+"color"
+],
+[
+8,
+0,
+"wall_cellar_door_closed_ne",
+"color"
+],
+[
+9,
+0,
+"wall_tavern_ne",
+"color"
+],
+[
+10,
+0,
+"wall_tavern_window_ne",
+"color"
+],
+[
+0,
+0,
+"wall_tavern_nw",
+"color"
+],
+[
+0,
+1,
+"wall_tavern_brace_nw",
+"color"
+],
+[
+0,
+2,
+"wall_tavern_nw",
+"color"
+],
+[
+0,
+3,
+"wall_tavern_screen_window_nw",
+"color"
+],
+[
+0,
+4,
+"wall_tavern_nw",
+"color"
+],
+[
+0,
+5,
+"wall_tavern_window_nw",
+"color"
+],
+[
+0,
+6,
+"wall_tavern_nw",
+"color"
+],
+[
+0,
+7,
+"wall_tavern_exit_nw",
+"color"
+],
+[
+0,
+8,
+"wall_tavern_nw",
+"color"
+]
+],
+"sprites": [
+{
+"kind": "sprite",
+"name": "hearth",
+"x": 5.1,
+"y": 0.05,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "shelf_bottles_a",
+"x": 1,
+"y": 0.0,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "shelf_bottles_a",
+"x": 2,
+"y": 0.0,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "bar_left",
+"x": 0.6,
+"y": 1.7,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "bar_mid",
+"x": 1.6,
+"y": 1.7,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "bar_mid",
+"x": 2.6,
+"y": 1.7,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "bar_right",
+"x": 3.6,
+"y": 1.7,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "bar_beer_tap",
+"x": 2.1,
+"y": 1.72,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "mug",
+"x": 1.55,
+"y": 1.85,
+"z": 53,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "char",
+"name": "bob",
+"x": 2.6,
+"y": 0.95,
+"z": 0,
+"anim": "idle_se"
+},
+{
+"kind": "sprite",
+"name": "rug_round",
+"x": 5.6,
+"y": 4.2,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "barrel",
+"x": 0.2,
+"y": 0.2,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "table_feast",
+"x": 2,
+"y": 4,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "stool",
+"x": 1.25,
+"y": 4,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "char",
+"name": "smith",
+"x": 1.26,
+"y": 4.01,
+"z": 0,
+"anim": "sit_se"
+},
+{
+"kind": "sprite",
+"name": "stool",
+"x": 2,
+"y": 4.8,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "char",
+"name": "widow",
+"x": 2.01,
+"y": 4.81,
+"z": 0,
+"anim": "sit_ne"
+},
+{
+"kind": "sprite",
+"name": "table_round",
+"x": 5.6,
+"y": 4.2,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "stool",
+"x": 4.85,
+"y": 4.2,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "char",
+"name": "dwarf_red",
+"x": 4.859999999999999,
+"y": 4.21,
+"z": 0,
+"anim": "sit_se"
+},
+{
+"kind": "sprite",
+"name": "stool",
+"x": 5.6,
+"y": 3.45,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "char",
+"name": "dwarf_gray",
+"x": 5.609999999999999,
+"y": 3.46,
+"z": 0,
+"anim": "sit_sw"
+},
+{
+"kind": "sprite",
+"name": "stool",
+"x": 6.35,
+"y": 4.2,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "char",
+"name": "dwarf_black",
+"x": 6.359999999999999,
+"y": 4.21,
+"z": 0,
+"anim": "sit_nw"
+},
+{
+"kind": "sprite",
+"name": "table_feast",
+"x": 2,
+"y": 7,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "stool",
+"x": 1.25,
+"y": 7,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "char",
+"name": "guest_hero",
+"x": 1.26,
+"y": 7.01,
+"z": 0,
+"anim": "sit_se"
+},
+{
+"kind": "sprite",
+"name": "stool",
+"x": 2,
+"y": 6.25,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "char",
+"name": "gravedigger",
+"x": 2.01,
+"y": 6.26,
+"z": 0,
+"anim": "sit_sw"
+},
+{
+"kind": "sprite",
+"name": "table_round",
+"x": 9.4,
+"y": 6.6,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "stool",
+"x": 9.4,
+"y": 5.85,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "char",
+"name": "stranger",
+"x": 9.41,
+"y": 5.859999999999999,
+"z": 0,
+"anim": "sit_sw"
+},
+{
+"kind": "sprite",
+"name": "mug",
+"x": 9.4,
+"y": 6.6,
+"z": 35,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "table_a",
+"x": 5.6,
+"y": 7.2,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "stool",
+"x": 4.85,
+"y": 7.2,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "char",
+"name": "marta",
+"x": 4.859999999999999,
+"y": 7.21,
+"z": 0,
+"anim": "sit_se"
+},
+{
+"kind": "sprite",
+"name": "stool",
+"x": 5.6,
+"y": 6.45,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "char",
+"name": "baker",
+"x": 5.609999999999999,
+"y": 6.46,
+"z": 0,
+"anim": "sit_sw"
+},
+{
+"kind": "sprite",
+"name": "table_round",
+"x": 8.2,
+"y": 3.9,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "stool",
+"x": 7.449999999999999,
+"y": 3.9,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "char",
+"name": "barber",
+"x": 7.459999999999999,
+"y": 3.9099999999999997,
+"z": 0,
+"anim": "sit_se"
+},
+{
+"kind": "sprite",
+"name": "bedroll",
+"x": 9.9,
+"y": 1.9,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "door_schemes",
+"x": 8.8,
+"y": 2.1,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "broken_lockpicks",
+"x": 7.5,
+"y": 1.2,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "burnt_ram",
+"x": 10,
+"y": 3.2,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "char",
+"name": "aldebrand",
+"x": 7.1,
+"y": 1.0,
+"z": 0,
+"anim": "idle_se"
+},
+{
+"kind": "char",
+"name": "mrak",
+"x": 8.4,
+"y": 0.75,
+"z": 0,
+"anim": "idle_ne"
+},
+{
+"kind": "char",
+"name": "lucien",
+"x": 9.2,
+"y": 0.9,
+"z": 0,
+"anim": "idle_sw"
+},
+{
+"kind": "char",
+"name": "elmira",
+"x": 7.9,
+"y": 1.9,
+"z": 0,
+"anim": "idle_ne"
+},
+{
+"kind": "sprite",
+"name": "chandelier",
+"x": 5.6,
+"y": 5.8,
+"z": 20,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "umbrella_stand",
+"x": 0.25,
+"y": 6.1,
+"z": 0,
+"stage": "color",
+"scale": 1
+}
+]
+},
+{
+"name": "dungeon",
+"title": "Глава 3. Дракон первого уровня",
+"background": "#17142a",
+"floor": [
+[
+0,
+0,
+"dungeon_floor_0",
+"color"
+],
+[
+0,
+1,
+"dungeon_floor_moss",
+"color"
+],
+[
+0,
+2,
+"treasure_floor_0",
+"color"
+],
+[
+0,
+3,
+"dungeon_floor_moss",
+"color"
+],
+[
+0,
+4,
+"dungeon_floor_0",
+"color"
+],
+[
+0,
+5,
+"dungeon_floor_moss",
+"color"
+],
+[
+0,
+6,
+"dungeon_floor_0",
+"color"
+],
+[
+0,
+7,
+"dungeon_floor_moss",
+"color"
+],
+[
+0,
+8,
+"dungeon_floor_0",
+"color"
+],
+[
+1,
+0,
+"dungeon_floor_1",
+"color"
+],
+[
+1,
+1,
+"treasure_floor_0",
+"color"
+],
+[
+1,
+2,
+"treasure_floor_0",
+"color"
+],
+[
+1,
+3,
+"treasure_floor_0",
+"color"
+],
+[
+1,
+4,
+"dungeon_floor_1",
+"color"
+],
+[
+1,
+5,
+"dungeon_floor_0",
+"color"
+],
+[
+1,
+6,
+"dungeon_floor_1",
+"color"
+],
+[
+1,
+7,
+"dungeon_floor_0",
+"color"
+],
+[
+1,
+8,
+"dungeon_floor_1",
+"color"
+],
+[
+2,
+0,
+"treasure_floor_0",
+"color"
+],
+[
+2,
+1,
+"treasure_floor_0",
+"color"
+],
+[
+2,
+2,
+"treasure_floor_1",
+"color"
+],
+[
+2,
+3,
+"treasure_floor_0",
+"color"
+],
+[
+2,
+4,
+"treasure_floor_0",
+"color"
+],
+[
+2,
+5,
+"dungeon_floor_pantry",
+"color"
+],
+[
+2,
+6,
+"dungeon_floor_2",
+"color"
+],
+[
+2,
+7,
+"dungeon_floor_pantry",
+"color"
+],
+[
+2,
+8,
+"dungeon_floor_2",
+"color"
+],
+[
+3,
+0,
+"treasure_floor_0",
+"color"
+],
+[
+3,
+1,
+"treasure_floor_1",
+"color"
+],
+[
+3,
+2,
+"treasure_floor_1",
+"color"
+],
+[
+3,
+3,
+"treasure_floor_1",
+"color"
+],
+[
+3,
+4,
+"treasure_floor_0",
+"color"
+],
+[
+3,
+5,
+"treasure_floor_0",
+"color"
+],
+[
+3,
+6,
+"dungeon_floor_moss",
+"color"
+],
+[
+3,
+7,
+"dungeon_floor_0",
+"color"
+],
+[
+3,
+8,
+"dungeon_floor_moss",
+"color"
+],
+[
+4,
+0,
+"treasure_floor_1",
+"color"
+],
+[
+4,
+1,
+"treasure_floor_1",
+"color"
+],
+[
+4,
+2,
+"treasure_floor_1",
+"color"
+],
+[
+4,
+3,
+"treasure_floor_1",
+"color"
+],
+[
+4,
+4,
+"treasure_floor_1",
+"color"
+],
+[
+4,
+5,
+"treasure_floor_0",
+"color"
+],
+[
+4,
+6,
+"treasure_floor_0",
+"color"
+],
+[
+4,
+7,
+"dungeon_floor_1",
+"color"
+],
+[
+4,
+8,
+"dungeon_floor_0",
+"color"
+],
+[
+5,
+0,
+"treasure_floor_0",
+"color"
+],
+[
+5,
+1,
+"treasure_floor_1",
+"color"
+],
+[
+5,
+2,
+"treasure_floor_1",
+"color"
+],
+[
+5,
+3,
+"treasure_floor_1",
+"color"
+],
+[
+5,
+4,
+"treasure_floor_0",
+"color"
+],
+[
+5,
+5,
+"treasure_floor_0",
+"color"
+],
+[
+5,
+6,
+"dungeon_floor_pantry",
+"color"
+],
+[
+5,
+7,
+"dungeon_floor_2",
+"color"
+],
+[
+5,
+8,
+"dungeon_floor_pantry",
+"color"
+],
+[
+6,
+0,
+"treasure_floor_0",
+"color"
+],
+[
+6,
+1,
+"treasure_floor_0",
+"color"
+],
+[
+6,
+2,
+"treasure_floor_1",
+"color"
+],
+[
+6,
+3,
+"treasure_floor_0",
+"color"
+],
+[
+6,
+4,
+"treasure_floor_0",
+"color"
+],
+[
+6,
+5,
+"dungeon_floor_moss",
+"color"
+],
+[
+6,
+6,
+"dungeon_floor_0",
+"color"
+],
+[
+6,
+7,
+"dungeon_floor_moss",
+"color"
+],
+[
+6,
+8,
+"dungeon_floor_0",
+"color"
+],
+[
+7,
+0,
+"dungeon_floor_1",
+"color"
+],
+[
+7,
+1,
+"treasure_floor_0",
+"color"
+],
+[
+7,
+2,
+"treasure_floor_0",
+"color"
+],
+[
+7,
+3,
+"treasure_floor_0",
+"color"
+],
+[
+7,
+4,
+"dungeon_floor_1",
+"color"
+],
+[
+7,
+5,
+"dungeon_floor_0",
+"color"
+],
+[
+7,
+6,
+"dungeon_floor_1",
+"color"
+],
+[
+7,
+7,
+"dungeon_floor_0",
+"color"
+],
+[
+7,
+8,
+"dungeon_floor_1",
+"color"
+],
+[
+8,
+0,
+"dungeon_floor_2",
+"color"
+],
+[
+8,
+1,
+"dungeon_floor_pantry",
+"color"
+],
+[
+8,
+2,
+"treasure_floor_0",
+"color"
+],
+[
+8,
+3,
+"dungeon_floor_pantry",
+"color"
+],
+[
+8,
+4,
+"dungeon_floor_2",
+"color"
+],
+[
+8,
+5,
+"dungeon_floor_pantry",
+"color"
+],
+[
+8,
+6,
+"dungeon_floor_2",
+"color"
+],
+[
+8,
+7,
+"dungeon_floor_pantry",
+"color"
+],
+[
+8,
+8,
+"dungeon_floor_2",
+"color"
+],
+[
+9,
+0,
+"dungeon_floor_moss",
+"color"
+],
+[
+9,
+1,
+"dungeon_floor_0",
+"color"
+],
+[
+9,
+2,
+"dungeon_floor_moss",
+"color"
+],
+[
+9,
+3,
+"dungeon_floor_0",
+"color"
+],
+[
+9,
+4,
+"dungeon_floor_moss",
+"color"
+],
+[
+9,
+5,
+"dungeon_floor_0",
+"color"
+],
+[
+9,
+6,
+"dungeon_floor_moss",
+"color"
+],
+[
+9,
+7,
+"dungeon_floor_0",
+"color"
+],
+[
+9,
+8,
+"dungeon_floor_moss",
+"color"
+],
+[
+10,
+0,
+"dungeon_floor_0",
+"color"
+],
+[
+10,
+1,
+"dungeon_floor_1",
+"color"
+],
+[
+10,
+2,
+"dungeon_floor_0",
+"color"
+],
+[
+10,
+3,
+"dungeon_floor_1",
+"color"
+],
+[
+10,
+4,
+"dungeon_floor_0",
+"color"
+],
+[
+10,
+5,
+"dungeon_floor_1",
+"color"
+],
+[
+10,
+6,
+"dungeon_floor_0",
+"color"
+],
+[
+10,
+7,
+"dungeon_floor_1",
+"color"
+],
+[
+10,
+8,
+"dungeon_floor_0",
+"color"
+],
+[
+5,
+4,
+"mark_target",
+"color"
+],
+[
+6,
+5,
+"mark_target",
+"color"
+],
+[
+5,
+6,
+"mark_target",
+"color"
+],
+[
+7,
+6,
+"mark_help",
+"color"
+],
+[
+3,
+6,
+"mark_move",
+"color"
+],
+[
+4,
+6,
+"mark_move",
+"color"
+]
+],
+"walls": [
+[
+0,
+0,
+"wall_dungeon_ne",
+"color"
+],
+[
+1,
+0,
+"wall_dungeon_torch_blue_ne",
+"color"
+],
+[
+2,
+0,
+"wall_dungeon_ne",
+"color"
+],
+[
+3,
+0,
+"wall_dungeon_wallpaper_ne",
+"color"
+],
+[
+4,
+0,
+"wall_dungeon_ne",
+"color"
+],
+[
+5,
+0,
+"wall_dungeon_ne",
+"color"
+],
+[
+6,
+0,
+"wall_dungeon_torch_blue_ne",
+"color"
+],
+[
+7,
+0,
+"wall_dungeon_cracked_ne",
+"color"
+],
+[
+8,
+0,
+"wall_dungeon_ne",
+"color"
+],
+[
+9,
+0,
+"wall_dungeon_broken_ne",
+"color"
+],
+[
+10,
+0,
+"wall_dungeon_ne",
+"color"
+],
+[
+0,
+0,
+"wall_dungeon_nw",
+"color"
+],
+[
+0,
+1,
+"wall_dungeon_cracked_nw",
+"color"
+],
+[
+0,
+2,
+"wall_dungeon_torch_blue_nw",
+"color"
+],
+[
+0,
+3,
+"wall_dungeon_nw",
+"color"
+],
+[
+0,
+4,
+"wall_dungeon_riddle_door_nw",
+"color"
+],
+[
+0,
+5,
+"wall_dungeon_nw",
+"color"
+],
+[
+0,
+6,
+"wall_dungeon_wallpaper_nw",
+"color"
+],
+[
+0,
+7,
+"wall_dungeon_step_sign_nw",
+"color"
+],
+[
+0,
+8,
+"wall_dungeon_nw",
+"color"
+]
+],
+"sprites": [
+{
+"kind": "sprite",
+"name": "pedestal_jar_of_fate",
+"x": 4,
+"y": 1.6,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "gold_pile",
+"x": 2.4,
+"y": 1.1,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "gold_pile",
+"x": 5.6,
+"y": 1.0,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "gold_pile",
+"x": 2.2,
+"y": 2.6,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "item_travel_sack",
+"x": 5.1,
+"y": 2.4,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "villain_mirror_active",
+"x": 1,
+"y": 4.6,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "mark_die_shadow_2x2",
+"x": 8,
+"y": 3,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "d20_01",
+"x": 8.0,
+"y": 3.0,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "item_cork_dragon",
+"x": 5.4,
+"y": 4.8,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "char",
+"name": "aldebrand_no_helm",
+"x": 4.1,
+"y": 5,
+"z": 0,
+"anim": "idle_se"
+},
+{
+"kind": "char",
+"name": "gustav",
+"x": 6.6,
+"y": 4.4,
+"z": 0,
+"anim": "idle_sw"
+},
+{
+"kind": "char",
+"name": "bob_torch",
+"x": 7,
+"y": 6,
+"z": 0,
+"anim": "walk_nw"
+},
+{
+"kind": "sprite",
+"name": "char_elmira_frozen",
+"x": 2.7,
+"y": 5.6,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "char",
+"name": "character_sheet",
+"x": 8.1,
+"y": 6.6,
+"z": 0,
+"anim": "walk_nw"
+},
+{
+"kind": "char",
+"name": "stool_mimic",
+"x": 5.6,
+"y": 7.4,
+"z": 0,
+"anim": "walk_ne"
+},
+{
+"kind": "char",
+"name": "skeleton",
+"x": 9.4,
+"y": 1.6,
+"z": 0,
+"anim": "idle_sw"
+},
+{
+"kind": "sprite",
+"name": "brazier_blue",
+"x": 0.4,
+"y": 8,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "rubble",
+"x": 9.6,
+"y": 0.6,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "coffin_shelf_bones",
+"x": 9.6,
+"y": 7.4,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "wardrobe_destroyed",
+"x": 2,
+"y": 7.6,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "item_bottle_empty",
+"x": 6.4,
+"y": 7.8,
+"z": 0,
+"stage": "color",
+"scale": 1
+}
+]
+},
+{
+"name": "town",
+"title": "Глава 2. Нижние Завязки",
+"background": "#8fb6bd",
+"floor": [
+[
+0,
+0,
+"grass_0",
+"color"
+],
+[
+0,
+1,
+"grass_0",
+"color"
+],
+[
+0,
+2,
+"grass_0",
+"color"
+],
+[
+0,
+3,
+"grass_0",
+"color"
+],
+[
+0,
+4,
+"grass_0",
+"color"
+],
+[
+0,
+5,
+"grass_2",
+"color"
+],
+[
+0,
+6,
+"grass_1",
+"color"
+],
+[
+0,
+7,
+"path_05",
+"color"
+],
+[
+0,
+8,
+"grass_0",
+"color"
+],
+[
+0,
+9,
+"grass_0",
+"color"
+],
+[
+0,
+10,
+"grass_0",
+"color"
+],
+[
+0,
+11,
+"grass_0",
+"color"
+],
+[
+0,
+12,
+"grass_2",
+"color"
+],
+[
+1,
+0,
+"grass_0",
+"color"
+],
+[
+1,
+1,
+"grass_0",
+"color"
+],
+[
+1,
+2,
+"grass_0",
+"color"
+],
+[
+1,
+3,
+"grass_2",
+"color"
+],
+[
+1,
+4,
+"grass_1",
+"color"
+],
+[
+1,
+5,
+"grass_0",
+"color"
+],
+[
+1,
+6,
+"grass_0",
+"color"
+],
+[
+1,
+7,
+"path_05",
+"color"
+],
+[
+1,
+8,
+"grass_0",
+"color"
+],
+[
+1,
+9,
+"grass_0",
+"color"
+],
+[
+1,
+10,
+"grass_2",
+"color"
+],
+[
+1,
+11,
+"grass_1",
+"color"
+],
+[
+1,
+12,
+"grass_0",
+"color"
+],
+[
+2,
+0,
+"grass_0",
+"color"
+],
+[
+2,
+1,
+"grass_2",
+"color"
+],
+[
+2,
+2,
+"grass_1",
+"color"
+],
+[
+2,
+3,
+"grass_0",
+"color"
+],
+[
+2,
+4,
+"grass_0",
+"color"
+],
+[
+2,
+5,
+"grass_0",
+"color"
+],
+[
+2,
+6,
+"grass_0",
+"color"
+],
+[
+2,
+7,
+"path_05",
+"color"
+],
+[
+2,
+8,
+"grass_2",
+"color"
+],
+[
+2,
+9,
+"grass_1",
+"color"
+],
+[
+2,
+10,
+"grass_0",
+"color"
+],
+[
+2,
+11,
+"grass_0",
+"color"
+],
+[
+2,
+12,
+"grass_0",
+"color"
+],
+[
+3,
+0,
+"grass_1",
+"color"
+],
+[
+3,
+1,
+"grass_0",
+"color"
+],
+[
+3,
+2,
+"grass_0",
+"color"
+],
+[
+3,
+3,
+"grass_0",
+"color"
+],
+[
+3,
+4,
+"grass_0",
+"color"
+],
+[
+3,
+5,
+"grass_0",
+"color"
+],
+[
+3,
+6,
+"grass_2",
+"color"
+],
+[
+3,
+7,
+"path_05",
+"color"
+],
+[
+3,
+8,
+"grass_0",
+"color"
+],
+[
+3,
+9,
+"grass_0",
+"color"
+],
+[
+3,
+10,
+"grass_0",
+"color"
+],
+[
+3,
+11,
+"grass_0",
+"color"
+],
+[
+3,
+12,
+"grass_0",
+"color"
+],
+[
+4,
+0,
+"grass_0",
+"color"
+],
+[
+4,
+1,
+"grass_0",
+"color"
+],
+[
+4,
+2,
+"grass_0",
+"color"
+],
+[
+4,
+3,
+"grass_0",
+"color"
+],
+[
+4,
+4,
+"grass_2",
+"color"
+],
+[
+4,
+5,
+"grass_1",
+"color"
+],
+[
+4,
+6,
+"grass_0",
+"color"
+],
+[
+4,
+7,
+"path_05",
+"color"
+],
+[
+4,
+8,
+"grass_0",
+"color"
+],
+[
+4,
+9,
+"grass_0",
+"color"
+],
+[
+4,
+10,
+"grass_0",
+"color"
+],
+[
+4,
+11,
+"grass_2",
+"color"
+],
+[
+4,
+12,
+"grass_1",
+"color"
+],
+[
+5,
+0,
+"grass_0",
+"color"
+],
+[
+5,
+1,
+"grass_0",
+"color"
+],
+[
+5,
+2,
+"grass_2",
+"color"
+],
+[
+5,
+3,
+"grass_1",
+"color"
+],
+[
+5,
+4,
+"grass_0",
+"color"
+],
+[
+5,
+5,
+"cobble_1",
+"color"
+],
+[
+5,
+6,
+"cobble_1",
+"color"
+],
+[
+5,
+7,
+"cobble_1",
+"color"
+],
+[
+5,
+8,
+"cobble_1",
+"color"
+],
+[
+5,
+9,
+"cobble_1",
+"color"
+],
+[
+5,
+10,
+"path_10",
+"color"
+],
+[
+5,
+11,
+"path_10",
+"color"
+],
+[
+5,
+12,
+"path_10",
+"color"
+],
+[
+6,
+0,
+"grass_2",
+"color"
+],
+[
+6,
+1,
+"grass_1",
+"color"
+],
+[
+6,
+2,
+"grass_0",
+"color"
+],
+[
+6,
+3,
+"grass_0",
+"color"
+],
+[
+6,
+4,
+"grass_0",
+"color"
+],
+[
+6,
+5,
+"cobble_0",
+"color"
+],
+[
+6,
+6,
+"cobble_0",
+"color"
+],
+[
+6,
+7,
+"cobble_1",
+"color"
+],
+[
+6,
+8,
+"cobble_0",
+"color"
+],
+[
+6,
+9,
+"cobble_1",
+"color"
+],
+[
+6,
+10,
+"grass_0",
+"color"
+],
+[
+6,
+11,
+"grass_0",
+"color"
+],
+[
+6,
+12,
+"grass_0",
+"color"
+],
+[
+7,
+0,
+"grass_0",
+"color"
+],
+[
+7,
+1,
+"grass_0",
+"color"
+],
+[
+7,
+2,
+"grass_0",
+"color"
+],
+[
+7,
+3,
+"grass_0",
+"color"
+],
+[
+7,
+4,
+"grass_0",
+"color"
+],
+[
+7,
+5,
+"cobble_2",
+"color"
+],
+[
+7,
+6,
+"cobble_1",
+"color"
+],
+[
+7,
+7,
+"cobble_0",
+"color"
+],
+[
+7,
+8,
+"cobble_1",
+"color"
+],
+[
+7,
+9,
+"cobble_0",
+"color"
+],
+[
+7,
+10,
+"grass_0",
+"color"
+],
+[
+7,
+11,
+"grass_0",
+"color"
+],
+[
+7,
+12,
+"grass_2",
+"color"
+],
+[
+8,
+0,
+"grass_0",
+"color"
+],
+[
+8,
+1,
+"grass_0",
+"color"
+],
+[
+8,
+2,
+"grass_0",
+"color"
+],
+[
+8,
+3,
+"grass_2",
+"color"
+],
+[
+8,
+4,
+"grass_1",
+"color"
+],
+[
+8,
+5,
+"cobble_1",
+"color"
+],
+[
+8,
+6,
+"cobble_0",
+"color"
+],
+[
+8,
+7,
+"cobble_1",
+"color"
+],
+[
+8,
+8,
+"cobble_0",
+"color"
+],
+[
+8,
+9,
+"cobble_1",
+"color"
+],
+[
+8,
+10,
+"grass_2",
+"color"
+],
+[
+8,
+11,
+"grass_1",
+"color"
+],
+[
+8,
+12,
+"grass_0",
+"color"
+],
+[
+9,
+0,
+"grass_0",
+"color"
+],
+[
+9,
+1,
+"grass_2",
+"color"
+],
+[
+9,
+2,
+"grass_1",
+"color"
+],
+[
+9,
+3,
+"grass_0",
+"color"
+],
+[
+9,
+4,
+"grass_0",
+"color"
+],
+[
+9,
+5,
+"cobble_0",
+"color"
+],
+[
+9,
+6,
+"cobble_1",
+"color"
+],
+[
+9,
+7,
+"cobble_0",
+"color"
+],
+[
+9,
+8,
+"cobble_1",
+"color"
+],
+[
+9,
+9,
+"cobble_0",
+"color"
+],
+[
+9,
+10,
+"grass_0",
+"color"
+],
+[
+9,
+11,
+"grass_0",
+"color"
+],
+[
+9,
+12,
+"grass_0",
+"color"
+],
+[
+10,
+0,
+"grass_1",
+"color"
+],
+[
+10,
+1,
+"grass_0",
+"color"
+],
+[
+10,
+2,
+"grass_0",
+"color"
+],
+[
+10,
+3,
+"grass_0",
+"color"
+],
+[
+10,
+4,
+"grass_0",
+"color"
+],
+[
+10,
+5,
+"grass_0",
+"color"
+],
+[
+10,
+6,
+"grass_2",
+"color"
+],
+[
+10,
+7,
+"path_05",
+"color"
+],
+[
+10,
+8,
+"grass_0",
+"color"
+],
+[
+10,
+9,
+"grass_0",
+"color"
+],
+[
+10,
+10,
+"grass_0",
+"color"
+],
+[
+10,
+11,
+"grass_0",
+"color"
+],
+[
+10,
+12,
+"grass_0",
+"color"
+],
+[
+11,
+0,
+"grass_0",
+"color"
+],
+[
+11,
+1,
+"grass_0",
+"color"
+],
+[
+11,
+2,
+"grass_0",
+"color"
+],
+[
+11,
+3,
+"path_08",
+"color"
+],
+[
+11,
+4,
+"path_10",
+"color"
+],
+[
+11,
+5,
+"path_10",
+"color"
+],
+[
+11,
+6,
+"path_10",
+"color"
+],
+[
+11,
+7,
+"path_07",
+"color"
+],
+[
+11,
+8,
+"grass_0",
+"color"
+],
+[
+11,
+9,
+"grass_0",
+"color"
+],
+[
+11,
+10,
+"grass_0",
+"color"
+],
+[
+11,
+11,
+"grass_2",
+"color"
+],
+[
+11,
+12,
+"grass_1",
+"color"
+],
+[
+12,
+0,
+"grass_0",
+"color"
+],
+[
+12,
+1,
+"grass_0",
+"color"
+],
+[
+12,
+2,
+"grass_2",
+"color"
+],
+[
+12,
+3,
+"grass_1",
+"color"
+],
+[
+12,
+4,
+"grass_0",
+"color"
+],
+[
+12,
+5,
+"grass_0",
+"color"
+],
+[
+12,
+6,
+"grass_0",
+"color"
+],
+[
+12,
+7,
+"path_05",
+"color"
+],
+[
+12,
+8,
+"grass_0",
+"color"
+],
+[
+12,
+9,
+"grass_2",
+"color"
+],
+[
+12,
+10,
+"grass_1",
+"color"
+],
+[
+12,
+11,
+"grass_0",
+"color"
+],
+[
+12,
+12,
+"grass_0",
+"color"
+],
+[
+13,
+0,
+"grass_2",
+"color"
+],
+[
+13,
+1,
+"grass_1",
+"color"
+],
+[
+13,
+2,
+"grass_0",
+"color"
+],
+[
+13,
+3,
+"grass_0",
+"color"
+],
+[
+13,
+4,
+"grass_0",
+"color"
+],
+[
+13,
+5,
+"grass_0",
+"color"
+],
+[
+13,
+6,
+"grass_0",
+"color"
+],
+[
+13,
+7,
+"path_05",
+"color"
+],
+[
+13,
+8,
+"grass_1",
+"color"
+],
+[
+13,
+9,
+"grass_0",
+"color"
+],
+[
+13,
+10,
+"grass_0",
+"color"
+],
+[
+13,
+11,
+"grass_0",
+"color"
+],
+[
+13,
+12,
+"grass_0",
+"color"
+],
+[
+14,
+0,
+"grass_0",
+"color"
+],
+[
+14,
+1,
+"grass_0",
+"color"
+],
+[
+14,
+2,
+"grass_0",
+"color"
+],
+[
+14,
+3,
+"grass_0",
+"color"
+],
+[
+14,
+4,
+"grass_0",
+"color"
+],
+[
+14,
+5,
+"grass_2",
+"color"
+],
+[
+14,
+6,
+"grass_1",
+"color"
+],
+[
+14,
+7,
+"path_05",
+"color"
+],
+[
+14,
+8,
+"grass_0",
+"color"
+],
+[
+14,
+9,
+"grass_0",
+"color"
+],
+[
+14,
+10,
+"grass_0",
+"color"
+],
+[
+14,
+11,
+"grass_0",
+"color"
+],
+[
+14,
+12,
+"grass_2",
+"color"
+],
+[
+15,
+0,
+"grass_0",
+"color"
+],
+[
+15,
+1,
+"grass_0",
+"color"
+],
+[
+15,
+2,
+"grass_0",
+"color"
+],
+[
+15,
+3,
+"grass_2",
+"color"
+],
+[
+15,
+4,
+"grass_1",
+"color"
+],
+[
+15,
+5,
+"grass_0",
+"color"
+],
+[
+15,
+6,
+"grass_0",
+"color"
+],
+[
+15,
+7,
+"path_05",
+"color"
+],
+[
+15,
+8,
+"grass_0",
+"color"
+],
+[
+15,
+9,
+"grass_0",
+"color"
+],
+[
+15,
+10,
+"grass_2",
+"color"
+],
+[
+15,
+11,
+"grass_1",
+"color"
+],
+[
+15,
+12,
+"grass_0",
+"color"
+],
+[
+16,
+0,
+"grass_0",
+"color"
+],
+[
+16,
+1,
+"grass_2",
+"color"
+],
+[
+16,
+2,
+"grass_1",
+"color"
+],
+[
+16,
+3,
+"grass_0",
+"color"
+],
+[
+16,
+4,
+"grass_0",
+"color"
+],
+[
+16,
+5,
+"grass_0",
+"color"
+],
+[
+16,
+6,
+"grass_0",
+"color"
+],
+[
+16,
+7,
+"path_05",
+"color"
+],
+[
+16,
+8,
+"grass_2",
+"color"
+],
+[
+16,
+9,
+"grass_1",
+"color"
+],
+[
+16,
+10,
+"grass_0",
+"color"
+],
+[
+16,
+11,
+"grass_0",
+"color"
+],
+[
+16,
+12,
+"grass_0",
+"color"
+]
+],
+"walls": [
+[
+0,
+0,
+"wall_city_ne",
+"color"
+],
+[
+1,
+0,
+"wall_city_ne",
+"color"
+],
+[
+2,
+0,
+"wall_city_ne",
+"color"
+],
+[
+3,
+0,
+"wall_city_ne",
+"color"
+],
+[
+4,
+0,
+"wall_city_ne",
+"color"
+],
+[
+5,
+0,
+"wall_city_ne",
+"color"
+],
+[
+6,
+0,
+"wall_city_ne",
+"color"
+],
+[
+7,
+0,
+"wall_city_ne",
+"color"
+],
+[
+8,
+0,
+"wall_city_ne",
+"color"
+],
+[
+9,
+0,
+"wall_city_ne",
+"color"
+],
+[
+13,
+0,
+"wall_city_ne",
+"color"
+],
+[
+14,
+0,
+"wall_city_ne",
+"color"
+],
+[
+15,
+0,
+"wall_city_ne",
+"color"
+],
+[
+16,
+0,
+"wall_city_ne",
+"color"
+]
+],
+"sprites": [
+{
+"kind": "sprite",
+"name": "city_gate_closed",
+"x": 11,
+"y": -0.1,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "gate_sign",
+"x": 12.7,
+"y": 1.6,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "house_tavern",
+"x": 2.6,
+"y": 5,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "house_bakery",
+"x": 7.4,
+"y": 2.6,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "house_small_0",
+"x": 3.0,
+"y": 1.8,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "house_shop",
+"x": 2.4,
+"y": 10.2,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "house_widow",
+"x": 13.9,
+"y": 4.6,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "house_archive",
+"x": 9.0,
+"y": 11.6,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "house_small_1",
+"x": 14.4,
+"y": 10.3,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "well",
+"x": 7.2,
+"y": 7.1,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "market_stall",
+"x": 5.4,
+"y": 9.1,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "street_lamp",
+"x": 9.6,
+"y": 5.1,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "street_lamp",
+"x": 4.7,
+"y": 6.2,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "notice_board",
+"x": 9.6,
+"y": 8.8,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "tavern_sign",
+"x": 4.2,
+"y": 6.4,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "tree",
+"x": 0.6,
+"y": 2,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "tree_autumn",
+"x": 5.1,
+"y": 1.6,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "tree",
+"x": 9.4,
+"y": 2.0,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "tree",
+"x": 15.8,
+"y": 1.6,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "tree_autumn",
+"x": 15.6,
+"y": 8.4,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "tree",
+"x": 12.2,
+"y": 9.4,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "tree",
+"x": 5.2,
+"y": 11.9,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "bush",
+"x": 9.4,
+"y": 3.6,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "bush",
+"x": 0.5,
+"y": 7.9,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "bush",
+"x": 12.4,
+"y": 11.6,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "bush",
+"x": 12.4,
+"y": 6.2,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "barrel",
+"x": 1.0,
+"y": 6.2,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "crate",
+"x": 0.7,
+"y": 8.6,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "sack",
+"x": 4.1,
+"y": 9.2,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "fence_a",
+"x": 12,
+"y": 8.4,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "fence_a",
+"x": 13,
+"y": 8.4,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "scarecrow_dummy",
+"x": 6.6,
+"y": 11.2,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "grave",
+"x": 16,
+"y": 6,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "char",
+"name": "bob_sack",
+"x": 8.6,
+"y": 6.7,
+"z": 0,
+"anim": "idle_se"
+},
+{
+"kind": "char",
+"name": "guido",
+"x": 10,
+"y": 1.2,
+"z": 0,
+"anim": "idle_se"
+},
+{
+"kind": "char",
+"name": "marta",
+"x": 7.6,
+"y": 4.4,
+"z": 0,
+"anim": "idle_se"
+},
+{
+"kind": "char",
+"name": "baker",
+"x": 6.9,
+"y": 4.3,
+"z": 0,
+"anim": "idle_se"
+},
+{
+"kind": "char",
+"name": "vesy",
+"x": 4.7,
+"y": 10.6,
+"z": 0,
+"anim": "idle_se"
+},
+{
+"kind": "char",
+"name": "widow",
+"x": 13,
+"y": 6.4,
+"z": 0,
+"anim": "idle_sw"
+},
+{
+"kind": "char",
+"name": "zubchik",
+"x": 8.2,
+"y": 9.1,
+"z": 0,
+"anim": "idle_se"
+},
+{
+"kind": "char",
+"name": "rat",
+"x": 7.6,
+"y": 9.5,
+"z": 0,
+"anim": "idle_se"
+},
+{
+"kind": "char",
+"name": "rat",
+"x": 8.8,
+"y": 9.6,
+"z": 0,
+"anim": "idle_sw"
+},
+{
+"kind": "char",
+"name": "newbie",
+"x": 9.2,
+"y": 7.4,
+"z": 0,
+"anim": "walk_sw"
+},
+{
+"kind": "char",
+"name": "dog",
+"x": 3.4,
+"y": 7.9,
+"z": 0,
+"anim": "walk_se"
+},
+{
+"kind": "char",
+"name": "aglaya",
+"x": 10.6,
+"y": 10.7,
+"z": 0,
+"anim": "idle_ne"
+},
+{
+"kind": "char",
+"name": "character_sheet",
+"x": 5.5,
+"y": 5.7,
+"z": 0,
+"anim": "walk_se"
+},
+{
+"kind": "char",
+"name": "barber",
+"x": 12.2,
+"y": 7.4,
+"z": 0,
+"anim": "walk_nw"
+},
+{
+"kind": "sprite",
+"name": "barrel_cart",
+"x": 6.2,
+"y": 5.2,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "char_lucien_frozen",
+"x": 12.6,
+"y": 5.6,
+"z": 0,
+"stage": "color",
+"scale": 1
+}
+]
+},
+{
+"name": "whiteness",
+"title": "Белизна съедает улицу: четыре стадии",
+"background": "#fbf7ec",
+"floor": [
+[
+0,
+0,
+"grass_0",
+"color"
+],
+[
+0,
+1,
+"grass_0",
+"color"
+],
+[
+0,
+2,
+"grass_0",
+"color"
+],
+[
+0,
+3,
+"grass_0",
+"color"
+],
+[
+0,
+4,
+"grass_0",
+"color"
+],
+[
+0,
+5,
+"grass_2",
+"color"
+],
+[
+0,
+6,
+"grass_1",
+"color"
+],
+[
+0,
+7,
+"path_05",
+"color"
+],
+[
+0,
+8,
+"grass_0",
+"color"
+],
+[
+0,
+9,
+"grass_0",
+"color"
+],
+[
+0,
+10,
+"grass_0",
+"color"
+],
+[
+0,
+11,
+"grass_0",
+"color"
+],
+[
+0,
+12,
+"grass_2",
+"color"
+],
+[
+1,
+0,
+"grass_0",
+"color"
+],
+[
+1,
+1,
+"grass_0",
+"color"
+],
+[
+1,
+2,
+"grass_0",
+"color"
+],
+[
+1,
+3,
+"grass_2",
+"color"
+],
+[
+1,
+4,
+"grass_1",
+"color"
+],
+[
+1,
+5,
+"grass_0",
+"color"
+],
+[
+1,
+6,
+"grass_0",
+"color"
+],
+[
+1,
+7,
+"path_05",
+"color"
+],
+[
+1,
+8,
+"grass_0",
+"color"
+],
+[
+1,
+9,
+"grass_0",
+"color"
+],
+[
+1,
+10,
+"grass_2",
+"color"
+],
+[
+1,
+11,
+"grass_1",
+"color"
+],
+[
+1,
+12,
+"grass_0",
+"color"
+],
+[
+2,
+0,
+"grass_0",
+"color"
+],
+[
+2,
+1,
+"grass_2",
+"color"
+],
+[
+2,
+2,
+"grass_1",
+"color"
+],
+[
+2,
+3,
+"grass_0",
+"color"
+],
+[
+2,
+4,
+"grass_0",
+"color"
+],
+[
+2,
+5,
+"grass_0",
+"color"
+],
+[
+2,
+6,
+"grass_0",
+"color"
+],
+[
+2,
+7,
+"path_05",
+"color"
+],
+[
+2,
+8,
+"grass_2",
+"color"
+],
+[
+2,
+9,
+"grass_1",
+"color"
+],
+[
+2,
+10,
+"grass_0",
+"color"
+],
+[
+2,
+11,
+"grass_0",
+"color"
+],
+[
+2,
+12,
+"grass_0",
+"color"
+],
+[
+3,
+0,
+"grass_1",
+"color"
+],
+[
+3,
+1,
+"grass_0",
+"color"
+],
+[
+3,
+2,
+"grass_0",
+"color"
+],
+[
+3,
+3,
+"grass_0",
+"color"
+],
+[
+3,
+4,
+"grass_0",
+"color"
+],
+[
+3,
+5,
+"grass_0",
+"color"
+],
+[
+3,
+6,
+"grass_2",
+"color"
+],
+[
+3,
+7,
+"path_05",
+"color"
+],
+[
+3,
+8,
+"grass_0",
+"color"
+],
+[
+3,
+9,
+"grass_0",
+"color"
+],
+[
+3,
+10,
+"grass_0",
+"color"
+],
+[
+3,
+11,
+"grass_0",
+"color"
+],
+[
+3,
+12,
+"grass_0",
+"color"
+],
+[
+4,
+0,
+"grass_0",
+"color"
+],
+[
+4,
+1,
+"grass_0",
+"color"
+],
+[
+4,
+2,
+"grass_0",
+"color"
+],
+[
+4,
+3,
+"grass_0",
+"color"
+],
+[
+4,
+4,
+"grass_2",
+"color"
+],
+[
+4,
+5,
+"grass_1",
+"color"
+],
+[
+4,
+6,
+"grass_0",
+"color"
+],
+[
+4,
+7,
+"path_05",
+"color"
+],
+[
+4,
+8,
+"grass_0",
+"color"
+],
+[
+4,
+9,
+"grass_0",
+"color"
+],
+[
+4,
+10,
+"grass_0",
+"color"
+],
+[
+4,
+11,
+"grass_2",
+"color"
+],
+[
+4,
+12,
+"grass_1",
+"color"
+],
+[
+5,
+0,
+"grass_0",
+"color"
+],
+[
+5,
+1,
+"grass_0",
+"color"
+],
+[
+5,
+2,
+"grass_2",
+"color"
+],
+[
+5,
+3,
+"grass_1",
+"color"
+],
+[
+5,
+4,
+"grass_0",
+"color"
+],
+[
+5,
+5,
+"cobble_1",
+"color"
+],
+[
+5,
+6,
+"cobble_1",
+"color"
+],
+[
+5,
+7,
+"cobble_1",
+"color"
+],
+[
+5,
+8,
+"cobble_1",
+"color"
+],
+[
+5,
+9,
+"cobble_1",
+"color"
+],
+[
+5,
+10,
+"path_10",
+"color"
+],
+[
+5,
+11,
+"path_10",
+"color"
+],
+[
+5,
+12,
+"path_10",
+"color"
+],
+[
+6,
+0,
+"grass_2",
+"faded"
+],
+[
+6,
+1,
+"grass_1",
+"faded"
+],
+[
+6,
+2,
+"grass_0",
+"faded"
+],
+[
+6,
+3,
+"grass_0",
+"faded"
+],
+[
+6,
+4,
+"grass_0",
+"faded"
+],
+[
+6,
+5,
+"cobble_0",
+"faded"
+],
+[
+6,
+6,
+"cobble_0",
+"faded"
+],
+[
+6,
+7,
+"cobble_1",
+"faded"
+],
+[
+6,
+8,
+"cobble_0",
+"faded"
+],
+[
+6,
+9,
+"cobble_1",
+"faded"
+],
+[
+6,
+10,
+"grass_0",
+"faded"
+],
+[
+6,
+11,
+"grass_0",
+"faded"
+],
+[
+6,
+12,
+"grass_0",
+"faded"
+],
+[
+7,
+0,
+"grass_0",
+"faded"
+],
+[
+7,
+1,
+"grass_0",
+"faded"
+],
+[
+7,
+2,
+"grass_0",
+"faded"
+],
+[
+7,
+3,
+"grass_0",
+"faded"
+],
+[
+7,
+4,
+"grass_0",
+"faded"
+],
+[
+7,
+5,
+"cobble_2",
+"faded"
+],
+[
+7,
+6,
+"cobble_1",
+"faded"
+],
+[
+7,
+7,
+"cobble_0",
+"faded"
+],
+[
+7,
+8,
+"cobble_1",
+"faded"
+],
+[
+7,
+9,
+"cobble_0",
+"faded"
+],
+[
+7,
+10,
+"grass_0",
+"faded"
+],
+[
+7,
+11,
+"grass_0",
+"faded"
+],
+[
+7,
+12,
+"grass_2",
+"faded"
+],
+[
+8,
+0,
+"grass_0",
+"faded"
+],
+[
+8,
+1,
+"grass_0",
+"faded"
+],
+[
+8,
+2,
+"grass_0",
+"faded"
+],
+[
+8,
+3,
+"grass_2",
+"faded"
+],
+[
+8,
+4,
+"grass_1",
+"faded"
+],
+[
+8,
+5,
+"cobble_1",
+"faded"
+],
+[
+8,
+6,
+"cobble_0",
+"faded"
+],
+[
+8,
+7,
+"cobble_1",
+"faded"
+],
+[
+8,
+8,
+"cobble_0",
+"faded"
+],
+[
+8,
+9,
+"cobble_1",
+"faded"
+],
+[
+8,
+10,
+"grass_2",
+"faded"
+],
+[
+8,
+11,
+"grass_1",
+"faded"
+],
+[
+8,
+12,
+"grass_0",
+"faded"
+],
+[
+9,
+0,
+"grass_0",
+"pencil"
+],
+[
+9,
+1,
+"grass_2",
+"pencil"
+],
+[
+9,
+2,
+"grass_1",
+"pencil"
+],
+[
+9,
+3,
+"grass_0",
+"pencil"
+],
+[
+9,
+4,
+"grass_0",
+"pencil"
+],
+[
+9,
+5,
+"cobble_0",
+"pencil"
+],
+[
+9,
+6,
+"cobble_1",
+"pencil"
+],
+[
+9,
+7,
+"cobble_0",
+"pencil"
+],
+[
+9,
+8,
+"cobble_1",
+"pencil"
+],
+[
+9,
+9,
+"cobble_0",
+"pencil"
+],
+[
+9,
+10,
+"grass_0",
+"pencil"
+],
+[
+9,
+11,
+"grass_0",
+"pencil"
+],
+[
+9,
+12,
+"grass_0",
+"pencil"
+],
+[
+10,
+0,
+"grass_1",
+"pencil"
+],
+[
+10,
+1,
+"grass_0",
+"pencil"
+],
+[
+10,
+2,
+"grass_0",
+"pencil"
+],
+[
+10,
+3,
+"grass_0",
+"pencil"
+],
+[
+10,
+4,
+"grass_0",
+"pencil"
+],
+[
+10,
+5,
+"grass_0",
+"pencil"
+],
+[
+10,
+6,
+"grass_2",
+"pencil"
+],
+[
+10,
+7,
+"path_05",
+"pencil"
+],
+[
+10,
+8,
+"grass_0",
+"pencil"
+],
+[
+10,
+9,
+"grass_0",
+"pencil"
+],
+[
+10,
+10,
+"grass_0",
+"pencil"
+],
+[
+10,
+11,
+"grass_0",
+"pencil"
+],
+[
+10,
+12,
+"grass_0",
+"pencil"
+],
+[
+11,
+0,
+"grass_0",
+"pencil"
+],
+[
+11,
+1,
+"grass_0",
+"pencil"
+],
+[
+11,
+2,
+"grass_0",
+"pencil"
+],
+[
+11,
+3,
+"path_08",
+"pencil"
+],
+[
+11,
+4,
+"path_10",
+"pencil"
+],
+[
+11,
+5,
+"path_10",
+"pencil"
+],
+[
+11,
+6,
+"path_10",
+"pencil"
+],
+[
+11,
+7,
+"path_07",
+"pencil"
+],
+[
+11,
+8,
+"grass_0",
+"pencil"
+],
+[
+11,
+9,
+"grass_0",
+"pencil"
+],
+[
+11,
+10,
+"grass_0",
+"pencil"
+],
+[
+11,
+11,
+"grass_2",
+"pencil"
+],
+[
+11,
+12,
+"grass_1",
+"pencil"
+],
+[
+12,
+0,
+"grass_0",
+"pencil"
+],
+[
+12,
+1,
+"grass_0",
+"pencil"
+],
+[
+12,
+2,
+"grass_2",
+"pencil"
+],
+[
+12,
+3,
+"grass_1",
+"pencil"
+],
+[
+12,
+4,
+"grass_0",
+"pencil"
+],
+[
+12,
+5,
+"grass_0",
+"pencil"
+],
+[
+12,
+6,
+"grass_0",
+"pencil"
+],
+[
+12,
+7,
+"path_05",
+"pencil"
+],
+[
+12,
+8,
+"grass_0",
+"pencil"
+],
+[
+12,
+9,
+"grass_2",
+"pencil"
+],
+[
+12,
+10,
+"grass_1",
+"pencil"
+],
+[
+12,
+11,
+"grass_0",
+"pencil"
+],
+[
+12,
+12,
+"grass_0",
+"pencil"
+],
+[
+13,
+0,
+"white_grid",
+"color"
+],
+[
+13,
+1,
+"white_grid",
+"color"
+],
+[
+13,
+2,
+"white_grid",
+"color"
+],
+[
+13,
+3,
+"white_grid",
+"color"
+],
+[
+13,
+4,
+"white_grid",
+"color"
+],
+[
+13,
+5,
+"white_grid",
+"color"
+],
+[
+13,
+6,
+"white_grid",
+"color"
+],
+[
+13,
+7,
+"white_grid",
+"color"
+],
+[
+13,
+8,
+"white_grid",
+"color"
+],
+[
+13,
+9,
+"white_grid",
+"color"
+],
+[
+13,
+10,
+"white_grid",
+"color"
+],
+[
+13,
+11,
+"white_grid",
+"color"
+],
+[
+13,
+12,
+"white_grid",
+"color"
+],
+[
+14,
+0,
+"white_grid",
+"color"
+],
+[
+14,
+1,
+"white_grid",
+"color"
+],
+[
+14,
+2,
+"white_grid",
+"color"
+],
+[
+14,
+3,
+"white_grid",
+"color"
+],
+[
+14,
+4,
+"white_grid",
+"color"
+],
+[
+14,
+5,
+"white_grid",
+"color"
+],
+[
+14,
+6,
+"white_grid",
+"color"
+],
+[
+14,
+7,
+"white_grid",
+"color"
+],
+[
+14,
+8,
+"white_grid",
+"color"
+],
+[
+14,
+9,
+"white_grid",
+"color"
+],
+[
+14,
+10,
+"white_grid",
+"color"
+],
+[
+14,
+11,
+"white_grid",
+"color"
+],
+[
+14,
+12,
+"white_grid",
+"color"
+],
+[
+15,
+0,
+"white_grid",
+"color"
+],
+[
+15,
+1,
+"white_grid",
+"color"
+],
+[
+15,
+2,
+"white_grid",
+"color"
+],
+[
+15,
+3,
+"white_grid",
+"color"
+],
+[
+15,
+4,
+"white_grid",
+"color"
+],
+[
+15,
+5,
+"white_grid",
+"color"
+],
+[
+15,
+6,
+"white_grid",
+"color"
+],
+[
+15,
+7,
+"white_grid",
+"color"
+],
+[
+15,
+8,
+"white_grid",
+"color"
+],
+[
+15,
+9,
+"white_grid",
+"color"
+],
+[
+15,
+10,
+"white_grid",
+"color"
+],
+[
+15,
+11,
+"white_grid",
+"color"
+],
+[
+15,
+12,
+"white_grid",
+"color"
+],
+[
+16,
+0,
+"white_grid",
+"color"
+],
+[
+16,
+1,
+"white_grid",
+"color"
+],
+[
+16,
+2,
+"white_grid",
+"color"
+],
+[
+16,
+3,
+"white_grid",
+"color"
+],
+[
+16,
+4,
+"white_grid",
+"color"
+],
+[
+16,
+5,
+"white_grid",
+"color"
+],
+[
+16,
+6,
+"white_grid",
+"color"
+],
+[
+16,
+7,
+"white_grid",
+"color"
+],
+[
+16,
+8,
+"white_grid",
+"color"
+],
+[
+16,
+9,
+"white_grid",
+"color"
+],
+[
+16,
+10,
+"white_grid",
+"color"
+],
+[
+16,
+11,
+"white_grid",
+"color"
+],
+[
+16,
+12,
+"white_grid",
+"color"
+],
+[
+13,
+7,
+"white_sketch_road",
+"color"
+],
+[
+14,
+7,
+"white_sketch_road",
+"color"
+],
+[
+13,
+6,
+"white_sketch_grass",
+"color"
+],
+[
+14,
+6,
+"white_sketch_grass",
+"color"
+],
+[
+13,
+8,
+"white_sketch_grass",
+"color"
+],
+[
+14,
+5,
+"white_sketch_grass",
+"color"
+]
+],
+"walls": [
+[
+0,
+0,
+"wall_city_ne",
+"color"
+],
+[
+1,
+0,
+"wall_city_ne",
+"color"
+],
+[
+2,
+0,
+"wall_city_ne",
+"color"
+],
+[
+3,
+0,
+"wall_city_ne",
+"color"
+],
+[
+4,
+0,
+"wall_city_ne",
+"color"
+],
+[
+5,
+0,
+"wall_city_ne",
+"color"
+],
+[
+6,
+0,
+"wall_city_ne",
+"faded"
+],
+[
+7,
+0,
+"wall_city_ne",
+"faded"
+],
+[
+8,
+0,
+"wall_city_ne",
+"faded"
+],
+[
+9,
+0,
+"wall_city_ne",
+"pencil"
+]
+],
+"sprites": [
+{
+"kind": "sprite",
+"name": "city_gate_closed",
+"x": 11,
+"y": -0.1,
+"z": 0,
+"stage": "pencil",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "gate_sign",
+"x": 12.7,
+"y": 1.6,
+"z": 0,
+"stage": "pencil",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "house_tavern",
+"x": 2.6,
+"y": 5,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "house_bakery",
+"x": 7.4,
+"y": 2.6,
+"z": 0,
+"stage": "faded",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "house_small_0",
+"x": 3.0,
+"y": 1.8,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "house_shop",
+"x": 2.4,
+"y": 10.2,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "house_archive",
+"x": 9.0,
+"y": 11.6,
+"z": 0,
+"stage": "pencil",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "well",
+"x": 7.2,
+"y": 7.1,
+"z": 0,
+"stage": "faded",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "market_stall",
+"x": 5.4,
+"y": 9.1,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "street_lamp",
+"x": 9.6,
+"y": 5.1,
+"z": 0,
+"stage": "pencil",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "street_lamp",
+"x": 4.7,
+"y": 6.2,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "notice_board",
+"x": 9.6,
+"y": 8.8,
+"z": 0,
+"stage": "pencil",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "tavern_sign",
+"x": 4.2,
+"y": 6.4,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "tree",
+"x": 0.6,
+"y": 2,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "tree_autumn",
+"x": 5.1,
+"y": 1.6,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "tree",
+"x": 9.4,
+"y": 2.0,
+"z": 0,
+"stage": "pencil",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "tree",
+"x": 12.2,
+"y": 9.4,
+"z": 0,
+"stage": "pencil",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "tree",
+"x": 5.2,
+"y": 11.9,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "bush",
+"x": 9.4,
+"y": 3.6,
+"z": 0,
+"stage": "pencil",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "bush",
+"x": 0.5,
+"y": 7.9,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "bush",
+"x": 12.4,
+"y": 11.6,
+"z": 0,
+"stage": "pencil",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "bush",
+"x": 12.4,
+"y": 6.2,
+"z": 0,
+"stage": "pencil",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "barrel",
+"x": 1.0,
+"y": 6.2,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "crate",
+"x": 0.7,
+"y": 8.6,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "sack",
+"x": 4.1,
+"y": 9.2,
+"z": 0,
+"stage": "color",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "fence_a",
+"x": 12,
+"y": 8.4,
+"z": 0,
+"stage": "pencil",
+"scale": 1
+},
+{
+"kind": "sprite",
+"name": "scarecrow_dummy",
+"x": 6.6,
+"y": 11.2,
+"z": 0,
+"stage": "faded",
+"scale": 1
+},
+{
+"kind": "char",
+"name": "bob_sack",
+"x": 7.7,
+"y": 7.0,
+"z": 0,
+"anim": "idle_se"
+},
+{
+"kind": "char",
+"name": "character_sheet",
+"x": 6.8,
+"y": 6.9,
+"z": 0,
+"anim": "idle_se"
+},
+{
+"kind": "char",
+"name": "dog_front_half",
+"x": 12.6,
+"y": 7.1,
+"z": 0,
+"anim": "idle_se"
+},
+{
+"kind": "sprite",
+"name": "tree_crooked_sketch",
+"x": 14.6,
+"y": 5.4,
+"z": 0,
+"stage": "color",
+"scale": 1
+}
+]
+}
+]

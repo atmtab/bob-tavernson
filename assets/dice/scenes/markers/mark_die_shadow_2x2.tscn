@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/dice/dice.png" id="1"]
+
+[node name="mark_die_shadow_2x2" type="Sprite2D"]
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-46, -23)
+region_enabled = true
+region_rect = Rect2(309, 361, 92, 46)
