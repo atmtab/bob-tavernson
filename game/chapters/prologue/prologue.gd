@@ -208,7 +208,8 @@ func _die_and_brawl() -> void:
 	var die := GiantDie.create(DIE_AT)
 	room.things.add_child(die)
 	focus(die)
-	Sfx.play("die_fall", -6.0)
+	# Свист длится 0,93 с и должен оборваться в момент удара, на 1,15 с.
+	get_tree().create_timer(0.22).timeout.connect(Sfx.play.bind("die_fall", -4.0))
 	await die.fall(1, func():
 		Sfx.play("die_hit")
 		shake(9.0)
