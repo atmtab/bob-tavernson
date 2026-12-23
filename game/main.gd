@@ -46,6 +46,7 @@ func _play_once() -> void:
 		["Сделано без броска: %d" % deeds, 12, GameUI.PAPER],
 		["Дверей взломано: 0. Открыто: 1", 12, GameUI.PAPER],
 		["Дальше: глава 1, «Там были огурцы»", 12, GameUI.PAPER],
+		["Звуки созданы в ElevenLabs, elevenlabs.io", 12, GameUI.PAPER],
 		["Любая клавиша: сесть за стол ещё раз", 12, GameUI.GOLD]], 0.6)
 	await _any_key()
 	Sfx.stop_all()

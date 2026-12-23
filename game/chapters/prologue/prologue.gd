@@ -70,8 +70,8 @@ func _run() -> void:
 	Sfx.play("knock", -4.0, 1.2)
 	await wait(0.7)
 	await talk("sit")
-	Sfx.loop("tavern_room", -14.0)
-	Sfx.loop("tavern_tune", -13.0)
+	Sfx.loop("tavern_room", -10.0)
+	Sfx.loop("tavern_tune", -16.0)
 	await ui.fade_to(0.0, 1.6)
 	await talk("evening")
 	_update_journal()
@@ -323,7 +323,7 @@ func _brawl_progress() -> void:
 	bag.clear()
 	ui.set_bag(bag)
 	await _back_to_tables()
-	Sfx.loop("tavern_tune", -13.0)
+	Sfx.loop("tavern_tune", -16.0)
 	stage = Stage.STRANGER
 	_update_journal()
 	mark(Vector2(9.41, 5.86), 54)
@@ -359,7 +359,7 @@ func _stranger() -> void:
 			await wait(2.2)
 			await talk("stranger_order")
 			stage = Stage.CELLAR
-			Sfx.play("quest")
+			Sfx.play("quest", -4.0)
 			_update_journal()
 			await wait(0.8)
 			await talk("quest_written")
@@ -437,7 +437,7 @@ func _open_door() -> void:
 	await wait(0.9)
 	room.set_wall(DOOR, "wall_cellar_door_open_ne")
 	_blue_glow()
-	Sfx.loop("choir", -9.0, 2.5)
+	Sfx.loop("choir", -6.0, 2.5)
 	no_roll += 1
 	ui.success(to_screen(bob.position) - Vector2(0, 74), "Дверь открыта. Без броска")
 	await wait(2.0)
