@@ -1,0 +1,411 @@
+{
+ "size": [
+  11,
+  9
+ ],
+ "floor": [
+  "tavern_floor_0",
+  "tavern_floor_1",
+  "tavern_floor_0",
+  "tavern_floor_2",
+  "tavern_floor_0"
+ ],
+ "wall_ne": "wall_tavern_ne",
+ "wall_nw": "wall_tavern_nw",
+ "walls_ne": {
+  "3": "wall_tavern_window_ne",
+  "4": "wall_tavern_brace_ne",
+  "8": "wall_cellar_door_closed_ne",
+  "10": "wall_tavern_window_ne"
+ },
+ "walls_nw": {
+  "1": "wall_tavern_brace_nw",
+  "3": "wall_tavern_screen_window_nw",
+  "5": "wall_tavern_window_nw",
+  "7": "wall_tavern_exit_nw"
+ },
+ "props": [
+  {
+   "name": "hearth",
+   "at": [
+    5.1,
+    0.05
+   ],
+   "block": [
+    0.6,
+    0.45
+   ]
+  },
+  {
+   "name": "shelf_bottles_a",
+   "at": [
+    1,
+    0
+   ],
+   "block": [
+    0.45,
+    0.15
+   ]
+  },
+  {
+   "name": "shelf_bottles_a",
+   "at": [
+    2,
+    0
+   ],
+   "block": [
+    0.45,
+    0.15
+   ]
+  },
+  {
+   "name": "barrel",
+   "at": [
+    0.2,
+    0.2
+   ],
+   "block": [
+    0.3,
+    0.3
+   ]
+  },
+  {
+   "name": "bar_left",
+   "at": [
+    0.6,
+    1.7
+   ],
+   "block": [
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "name": "bar_mid",
+   "at": [
+    1.6,
+    1.7
+   ],
+   "block": [
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "name": "bar_mid",
+   "at": [
+    2.6,
+    1.7
+   ],
+   "block": [
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "name": "bar_right",
+   "at": [
+    3.6,
+    1.7
+   ],
+   "block": [
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "name": "bar_beer_tap",
+   "at": [
+    2.1,
+    1.72
+   ],
+   "id": "tap"
+  },
+  {
+   "name": "mug",
+   "at": [
+    1.55,
+    1.85
+   ],
+   "z": 27
+  },
+  {
+   "name": "item_chronicle_page",
+   "at": [
+    3.3,
+    1.85
+   ],
+   "id": "bill",
+   "z": 27
+  },
+  {
+   "name": "table_feast",
+   "at": [
+    2,
+    4
+   ],
+   "block": [
+    0.34,
+    0.34
+   ]
+  },
+  {
+   "name": "stool",
+   "at": [
+    1.25,
+    4
+   ],
+   "block": [
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "name": "stool",
+   "at": [
+    2,
+    3.25
+   ],
+   "block": [
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "name": "rug_round",
+   "at": [
+    5.6,
+    4.2
+   ],
+   "flat": true
+  },
+  {
+   "name": "table_round",
+   "at": [
+    5.6,
+    4.2
+   ],
+   "block": [
+    0.34,
+    0.34
+   ]
+  },
+  {
+   "name": "stool",
+   "at": [
+    4.85,
+    4.2
+   ],
+   "block": [
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "name": "stool",
+   "at": [
+    5.6,
+    3.45
+   ],
+   "block": [
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "name": "stool",
+   "at": [
+    6.35,
+    4.2
+   ],
+   "block": [
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "name": "table_feast",
+   "at": [
+    1.4,
+    7
+   ],
+   "block": [
+    0.34,
+    0.34
+   ]
+  },
+  {
+   "name": "stool",
+   "at": [
+    2.15,
+    7
+   ],
+   "id": "hero_stool",
+   "block": [
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "name": "table_round",
+   "at": [
+    9.4,
+    6.6
+   ],
+   "block": [
+    0.34,
+    0.34
+   ]
+  },
+  {
+   "name": "stool",
+   "at": [
+    9.4,
+    5.85
+   ],
+   "block": [
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "name": "mug",
+   "at": [
+    9.4,
+    6.6
+   ],
+   "z": 18
+  },
+  {
+   "name": "table_a",
+   "at": [
+    7.2,
+    7.4
+   ],
+   "block": [
+    0.34,
+    0.34
+   ]
+  },
+  {
+   "name": "stool",
+   "at": [
+    6.45,
+    7.4
+   ],
+   "id": "barber_stool",
+   "block": [
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "name": "stool",
+   "at": [
+    7.2,
+    6.65
+   ],
+   "id": "digger_stool",
+   "block": [
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "name": "table_b",
+   "at": [
+    4.0,
+    7.6
+   ],
+   "id": "table6",
+   "block": [
+    0.34,
+    0.34
+   ]
+  },
+  {
+   "name": "chair_front",
+   "at": [
+    3.35,
+    7.6
+   ],
+   "id": "table6_chair",
+   "block": [
+    0.15,
+    0.15
+   ]
+  },
+  {
+   "name": "umbrella_stand",
+   "at": [
+    0.05,
+    6.1
+   ],
+   "block": [
+    0.15,
+    0.15
+   ]
+  },
+  {
+   "name": "stage_basin",
+   "at": [
+    0.2,
+    4.9
+   ],
+   "id": "basin",
+   "block": [
+    0.15,
+    0.15
+   ]
+  },
+  {
+   "name": "bedroll",
+   "at": [
+    9.9,
+    1.9
+   ],
+   "block": [
+    0.25,
+    0.3
+   ]
+  },
+  {
+   "name": "bedroll",
+   "at": [
+    9.95,
+    2.75
+   ],
+   "block": [
+    0.25,
+    0.3
+   ]
+  },
+  {
+   "name": "door_schemes",
+   "at": [
+    9.1,
+    2.3
+   ],
+   "flat": true
+  },
+  {
+   "name": "broken_lockpicks",
+   "at": [
+    7.35,
+    1.7
+   ],
+   "flat": true
+  },
+  {
+   "name": "burnt_ram",
+   "at": [
+    9.9,
+    3.9
+   ],
+   "block": [
+    0.4,
+    0.3
+   ]
+  }
+ ]
+}

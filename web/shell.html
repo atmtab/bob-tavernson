@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Боб Тавернсон</title>
+<meta name="claude:search" content="Играбельный пролог пиксельной изометрической игры «Боб Тавернсон и дверь, которую никто не запирал», сатиры на настольные ролевые игры. Трактирщик разносит заказы, проходит сквозь драку по очереди инициативы и открывает дверь в погреб без броска кости. Управление с клавиатуры или мышью, запускается прямо в браузере.">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<style>
+html,body{margin:0;height:100%;background:#170f17;color:#fdf1d3;font:16px/1.5 monospace;overflow:hidden;touch-action:none}
+canvas{display:block;outline:none;image-rendering:pixelated}
+#load{position:fixed;inset:0;display:grid;place-content:center;gap:14px;text-align:center;padding:20px;background:#170f17}
+#bar{width:min(320px,80vw);height:14px;border:2px solid #b0713a;margin:auto}
+#fill{height:100%;width:0;background:#f2c14e}
+</style>
+$GODOT_HEAD_INCLUDE
+</head>
+<body>
+<canvas id="canvas" tabindex="0">Ваш браузер не поддерживает canvas.</canvas>
+<div id="load"><div id="text">Протираем столы</div><div id="bar"><div id="fill"></div></div></div>
+<script src="$GODOT_URL"></script>
+<script>
+{
+const load = document.getElementById('load'), text = document.getElementById('text'), fill = document.getElementById('fill');
+const fail = (why) => { load.style.display = 'grid'; text.textContent = 'Игра не запустилась: ' + why; };
+const missing = Engine.getMissingFeatures({threads: $GODOT_THREADS_ENABLED});
+if (missing.length) fail(missing.join(', '));
+else new Engine($GODOT_CONFIG).startGame({
+	onProgress(now, total) { fill.style.width = (total ? Math.min(100, now / total * 100) : 50) + '%'; },
+}).then(() => { load.style.display = 'none'; document.getElementById('canvas').focus(); }, (e) => fail(e.message || e));
+}
+</script>
+</body>
+</html>
