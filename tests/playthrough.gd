@@ -1,10 +1,18 @@
 extends Node
-## Проходит пролог сам: ходит по клеткам кликами и нажимает на реплики.
-## Запуск: godot --path . res://tests/playthrough.tscn -- [папка для снимков]
+## Проходит игру сам: ходит по клеткам кликами и нажимает на реплики.
+## Запуск: godot --path . res://tests/playthrough.tscn -- [from=0|1] [stool=0|1|2] [shots=папка]
+## from: с пролога или сразу с главы 1. stool: сесть, показать отряду, пройти мимо.
 
-const ORDER := ["camp", "stranger", "window", "smith", "tap", "smith", "soup", "widow", "bill", "dwarves",
+const PROLOGUE := ["camp", "stranger", "window", "smith", "tap", "smith", "soup", "widow", "bill", "dwarves",
 	"dwarves", "hero", "bottle", "chair", "basin", "chair", "die", "stranger", "ram", "camp", "door"]
+const CHAPTER1 := ["order", "shelf", "rack", "exit", "heroes", "early", "sign", "exit", "stool", "wreck", "exit",
+	"racks", "exit", "left", "right", "white", "mrak", "cart"]
 
+var order: Array = []
+var from := 0
+var stool := 0
+var asked := 0
+var fight_steps := 0
 var main: Node
 var shots := ""
 var step := 0
@@ -19,9 +27,14 @@ var voiced := 0
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
-	if args.size() > 0:
-		shots = args[0]
-	Engine.time_scale = 4.0
+	for arg in args:
+		var value := arg.get_slice("=", 1)
+		match arg.get_slice("=", 0):
+			"from": from = int(value)
+			"stool": stool = int(value)
+			"shots": shots = value
+	order = (PROLOGUE if from == 0 else []) + CHAPTER1
+	Engine.time_scale = 6.0
 	main = load("res://game/main.tscn").instantiate()
 	add_child(main)
 
@@ -37,7 +50,7 @@ func _process(delta: float) -> void:
 		get_tree().quit(1)
 		return
 	if main._waiting:
-		if step >= ORDER.size():
+		if step >= order.size():
 			set_process(false)
 			print("ПРОЙДЕНО, шагов: ", step, ", реплик: ", seen.size(), ", с голосом: ", voiced)
 			_shot("end")
@@ -54,7 +67,7 @@ func _process(delta: float) -> void:
 	if ui.busy:
 		if ui._choices_panel.visible:
 			_shot("choice")
-			_key(KEY_2)
+			_choose(ui._choices.get_child(0).text)
 			idle = 0.0
 		elif ui._typing == null:
 			var text: String = ui._master_text.text if ui._master.visible else ui._box_text.text
@@ -72,26 +85,66 @@ func _process(delta: float) -> void:
 		if shot_timer > 1.6:
 			_shot("cut")
 		return
-	if step >= ORDER.size():
-		return
 	if ch.bob.is_walking():
 		return
-	if ch._rest > 0.0:
+	if ch._rest > 0.0 or ui._fade.modulate.a > 0.1 and ch is Prologue:
 		return
-	var s := ch.get_spot(ORDER[step])
+	if ui._buttons.visible:
+		_fight(ch)
+		return
+	if step >= order.size():
+		return
+	var s := ch.get_spot(order[step])
 	if s == null:
-		push_error("Нет точки %s, шаг %d" % [ORDER[step], step])
+		push_error("Нет точки %s, шаг %d" % [order[step], step])
 		get_tree().quit(1)
 		return
 	var px := Iso.to_px(s.cell) - Vector2(0, s.height * 0.4)
 	_shot("go_" + s.id)
 	print(step, " ", s.id)
 	pending = true
+	if order[step] == "stool" and stool == 2:
+		step += 1
+		pending = false
+		return
 	ch._click(px)
 	if ch.control and ch._target != s:
 		push_error("Клик по «%s» попал в «%s»" % [s.id, ch._target.id if ch._target else "пол"])
 		get_tree().quit(1)
 	cooldown = 3
+
+
+func _choose(title: String) -> void:
+	if title.begins_with("Откуда"):
+		_key(KEY_1 + from)
+	elif title.begins_with("Табурет"):
+		_key(KEY_1 + stool)
+	elif title.begins_with("А можно"):
+		_key(KEY_1 + asked % 3)
+		asked += 1
+	else:
+		_key(KEY_2)
+
+
+## В бою Боб берёт первое полезное дело, раз в три хода просит Мастера, иначе пропускает.
+func _fight(ch: Chapter) -> void:
+	fight_steps += 1
+	idle = 0.0
+	_shot("fight")
+	if fight_steps > 120:
+		push_error("Бой не кончается")
+		get_tree().quit(1)
+		return
+	if fight_steps % 5 == 2 and asked < 4:
+		_key(KEY_Q)
+		return
+	for prefix in ["give_", "ask_", "drag_", "brazier", "rack", "bones", "potions"]:
+		for s in ch.spots:
+			if s.id.begins_with(prefix) and ch.room.stand_near(s.cell, ch.bob.cell, s.reach - 0.1) != Vector2.INF:
+				ch._click(Iso.to_px(s.cell) - Vector2(0, s.height * 0.4))
+				cooldown = 6
+				return
+	_key(KEY_F)
 
 
 func _key(code: Key) -> void:

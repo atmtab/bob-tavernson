@@ -29,6 +29,7 @@ static func portrait(id: String) -> AtlasTexture:
 	var info: Dictionary = manifest.characters[id]
 	var atlas := AtlasTexture.new()
 	atlas.atlas = load("res://assets/characters/%s/%s.png" % [id, id])
-	var w := float(info.cell[0])
-	atlas.region = Rect2((w - 28.0) / 2.0, maxf(0.0, info.anchor[1] - 45.0), 28.0, 28.0)
+	var w := minf(28.0, info.cell[0])
+	var h := minf(28.0, info.cell[1])
+	atlas.region = Rect2((info.cell[0] - w) / 2.0, maxf(0.0, info.anchor[1] - 45.0), w, h)
 	return atlas

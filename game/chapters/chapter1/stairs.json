@@ -1,0 +1,102 @@
+{
+ "size": [
+  8,
+  7
+ ],
+ "floor": [
+  "dungeon_floor_0",
+  "dungeon_floor_1",
+  "dungeon_floor_0",
+  "dungeon_floor_2",
+  "dungeon_floor_0",
+  "dungeon_floor_moss",
+  "dungeon_floor_0"
+ ],
+ "wall_ne": "wall_dungeon_ne",
+ "wall_nw": "wall_dungeon_nw",
+ "walls_ne": {
+  "1": "wall_dungeon_torch_blue_ne",
+  "3": "wall_dungeon_wallpaper_ne",
+  "6": "wall_dungeon_arch_ne",
+  "4": "wall_dungeon_cracked_ne"
+ },
+ "walls_nw": {
+  "3": "wall_dungeon_arch_nw",
+  "1": "wall_dungeon_wallpaper_nw",
+  "5": "wall_dungeon_torch_blue_nw"
+ },
+ "tiles": {
+  "4,2": "dungeon_floor_pantry",
+  "5,4": "dungeon_floor_pantry",
+  "2,5": "dungeon_floor_pantry",
+  "6,5": "dungeon_floor_pantry"
+ },
+ "props": [
+  {
+   "name": "wine_rack_a",
+   "at": [
+    2.2,
+    0.05
+   ],
+   "block": [
+    0.5,
+    0.25
+   ]
+  },
+  {
+   "name": "brazier_blue",
+   "at": [
+    5,
+    0.3
+   ],
+   "block": [
+    0.25,
+    0.25
+   ]
+  },
+  {
+   "name": "barrel",
+   "at": [
+    0.1,
+    0.2
+   ],
+   "block": [
+    0.3,
+    0.3
+   ]
+  },
+  {
+   "name": "crate",
+   "at": [
+    0.2,
+    6.2
+   ],
+   "block": [
+    0.3,
+    0.3
+   ]
+  },
+  {
+   "name": "sack",
+   "at": [
+    0.9,
+    6.3
+   ],
+   "block": [
+    0.2,
+    0.2
+   ]
+  },
+  {
+   "name": "rubble",
+   "at": [
+    7.2,
+    4.6
+   ],
+   "block": [
+    0.3,
+    0.2
+   ]
+  }
+ ]
+}

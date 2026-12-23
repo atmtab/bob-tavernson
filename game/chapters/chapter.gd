@@ -15,7 +15,10 @@ var voice_dir := "" # папка с записями: сцена_номер.ogg
 var control := false # игрок управляет Бобом
 var no_roll := 0 # сколько дел удалось без броска
 
+var follower: Actor # идёт следом за Бобом
+
 var _focus: Node2D
+var _follow_wait := 0.0
 var _target: Hotspot # куда Боб идёт по клику
 var _near: Hotspot
 var _shake := 0.0
@@ -76,8 +79,54 @@ func talk(scene: String) -> void:
 			_focus = actor
 			if actor != bob and bob:
 				bob.look_at_cell(actor.cell)
-		await ui.say(line[0], line[1], line[2], "%s%s_%02d.ogg" % [voice_dir, scene, i + 1])
+		var voice := "%s%s_%02d.ogg" % [voice_dir, scene, i + 1] if voice_dir != "" else ""
+		await ui.say(line[0], line[1], line[2], voice)
 	_focus = null
+
+
+## Описание Мастера. Кто дослушал, не торопя, получает свечу обратно.
+func describe(scene: String) -> void:
+	ui.hurried = false
+	await talk(scene)
+	if ui.hurried:
+		if not Story.flags.get("hurried", false):
+			Story.flags["hurried"] = true
+			await talk("candle_same")
+	elif Story.candles < Tuning.CANDLES:
+		Story.candles += 1
+		ui.set_candles(Story.candles)
+		Sfx.play("ok", -4.0)
+		if not Story.flags.get("listened", false):
+			Story.flags["listened"] = true
+			await talk("candle_back")
+
+
+## Сменить комнату. Боб появляется первым, остальных расставляет глава.
+func enter(file: String, at: Vector2, look := "se", skin := "bob") -> void:
+	control = false
+	await ui.fade_to(1.0, 0.4)
+	ui.hide_prompt()
+	unmark()
+	spots.clear()
+	cast.clear()
+	_focus = null
+	_near = null
+	_target = null
+	room.queue_free()
+	room = Room.new()
+	add_child(room)
+	move_child(room, 0)
+	room.build(file)
+	bob = add_actor("БОБ", skin, at, look, false, false)
+	var had_follower := follower != null
+	follower = null
+	if had_follower:
+		add_follower()
+	camera.remove_meta("at")
+
+
+func add_follower() -> void:
+	follower = add_actor("ТАБУРЕТ", "stool_mimic", bob.cell + Vector2(-0.6, 0.5), "se", false, false)
 
 
 func focus(node: Node2D) -> void:
@@ -122,6 +171,7 @@ func _process(delta: float) -> void:
 	if _mark:
 		_mark_time += delta
 		_mark.offset.y = -24.0 - _mark.get_meta("h") - roundf(absf(sin(_mark_time * 3.0)) * 5.0)
+	_move_follower(delta)
 	if not control or ui.busy or bob == null:
 		return
 	_rest -= delta
@@ -131,6 +181,18 @@ func _process(delta: float) -> void:
 		ui.show_prompt(_near.label, to_screen(Iso.to_px(_near.cell)) - Vector2(0, _near.height))
 	else:
 		ui.hide_prompt()
+
+
+func _move_follower(delta: float) -> void:
+	_follow_wait -= delta
+	if follower == null or bob == null or _follow_wait > 0.0:
+		return
+	_follow_wait = 0.35
+	if follower.cell.distance_to(bob.cell) > 1.3:
+		var points := room.path(follower.cell, bob.cell)
+		points.resize(maxi(0, points.size() - 3))
+		if not points.is_empty():
+			follower.follow(points)
 
 
 func _walk_by_keys(delta: float) -> void:
@@ -187,7 +249,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _click(px: Vector2) -> void:
 	var hit: Hotspot = null
-	var best := 26.0
+	var best := Tuning.CLICK_RADIUS
 	for s in spots:
 		if not s.active:
 			continue
@@ -223,7 +285,7 @@ func _use(s: Hotspot) -> void:
 	Sfx.play("click", -6.0)
 	await s.action.call()
 	_near = null
-	_rest = 0.35
+	_rest = Tuning.REPEAT_GUARD
 	if not is_queued_for_deletion():
 		control = _give_control()
 
@@ -238,7 +300,7 @@ func _move_camera(delta: float) -> void:
 	if target == null:
 		return
 	var goal := target.position - Vector2(0, 24)
-	camera.set_meta("at", (camera.get_meta("at", goal) as Vector2).lerp(goal, 1.0 - exp(-6.0 * delta)))
+	camera.set_meta("at", (camera.get_meta("at", goal) as Vector2).lerp(goal, 1.0 - exp(-Tuning.CAMERA_SPEED * delta)))
 	_shake = maxf(0.0, _shake - delta * 14.0)
 	var jolt := Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _shake
 	camera.position = (camera.get_meta("at") + jolt).round()

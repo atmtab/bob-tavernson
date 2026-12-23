@@ -1,0 +1,71 @@
+{
+ "size": [
+  9,
+  8
+ ],
+ "floor": [
+  "dungeon_floor_0",
+  "dungeon_floor_1",
+  "dungeon_floor_0",
+  "dungeon_floor_2",
+  "dungeon_floor_0",
+  "dungeon_floor_moss",
+  "dungeon_floor_0"
+ ],
+ "wall_ne": "wall_dungeon_ne",
+ "wall_nw": "wall_dungeon_nw",
+ "walls_ne": {
+  "1": "wall_dungeon_torch_blue_ne",
+  "4": "wall_dungeon_wallpaper_ne",
+  "7": "wall_dungeon_arch_ne",
+  "5": "wall_dungeon_torch_blue_ne"
+ },
+ "walls_nw": {
+  "5": "wall_dungeon_arch_nw",
+  "2": "wall_dungeon_wallpaper_nw",
+  "7": "wall_dungeon_torch_blue_nw"
+ },
+ "tiles": {
+  "3,3": "dungeon_floor_pantry",
+  "6,6": "dungeon_floor_pantry",
+  "1,6": "dungeon_floor_pantry"
+ },
+ "props": [
+  {
+   "name": "wardrobe",
+   "at": [
+    2.6,
+    0.35
+   ],
+   "id": "wardrobe",
+   "block": [
+    0.45,
+    0.3
+   ]
+  },
+  {
+   "name": "dungeon_table",
+   "at": [
+    5.6,
+    3.4
+   ],
+   "id": "table",
+   "block": [
+    0.45,
+    0.4
+   ]
+  },
+  {
+   "name": "chair_front",
+   "at": [
+    4.8,
+    3.5
+   ],
+   "id": "chair",
+   "block": [
+    0.15,
+    0.15
+   ]
+  }
+ ]
+}

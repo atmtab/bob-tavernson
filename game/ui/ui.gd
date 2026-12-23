@@ -10,7 +10,6 @@ const INK := Color("#3b2417")
 const PAPER := Color("#fdf1d3")
 const GOLD := Color("#f2c14e")
 const NIGHT := Color(0.09, 0.06, 0.09)
-const LETTER_TIME := 0.022
 
 const PEOPLE := {
 	"БОБ": ["bob", 1.0], "НЕЗНАКОМЕЦ": ["stranger", 0.6], "КУЗНЕЦ": ["smith", 0.7],
@@ -18,9 +17,11 @@ const PEOPLE := {
 	"ГЕРОЙ": ["guest_hero", 1.2], "КРАСНЫЙ ГНОМ": ["dwarf_red", 0.85], "СЕРЫЙ ГНОМ": ["dwarf_gray", 0.8],
 	"ЧЁРНЫЙ ГНОМ": ["dwarf_black", 0.75], "АЛЬДЕБРАНД": ["aldebrand", 0.8], "МРАК": ["mrak", 0.9],
 	"ЛЮСЬЕН": ["lucien", 1.25], "ЭЛЬМИРА": ["elmira", 1.4],
+	"ТАБУРЕТ": ["stool_mimic", 1.7], "СКЕЛЕТ": ["skeleton", 1.05],
 }
 
 var busy := false # открыта реплика или выбор
+var hurried := false # игрок оборвал Мастера на полуслове
 
 var _root := Control.new()
 var _fade := ColorRect.new()
@@ -44,6 +45,9 @@ var _queue_title: Label
 var _toast: HBoxContainer
 var _toast_text: Label
 var _cards: Control
+var _candles := HBoxContainer.new()
+var _buttons := HBoxContainer.new()
+var _button_keys := {}
 var _typing: Label
 var _selected := 0
 
@@ -62,6 +66,7 @@ func _ready() -> void:
 	_build_box()
 	_build_choices()
 	_build_toast()
+	_build_extras()
 	_cards = Control.new()
 	_cards.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_cards.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -149,11 +154,11 @@ func _type(label: Label, pitch: float, voiced: float) -> void:
 	var shown := 0.0
 	var last := 0
 	# С голосом текст идёт ровно и заканчивается чуть раньше речи.
-	var pace := clampf(voiced * 0.85 / maxf(1.0, total), 0.012, 0.09) if voiced > 0.0 else LETTER_TIME
+	var pace := clampf(voiced * 0.85 / maxf(1.0, total), 0.012, 0.09) if voiced > 0.0 else Tuning.LETTER_TIME
 	while label.visible_characters < total and _typing == label:
 		await get_tree().process_frame
 		var i := label.visible_characters
-		var slow := 7.0 if voiced == 0.0 and i > 0 and label.text[i - 1] in ".?!" else 1.0
+		var slow := Tuning.SENTENCE_PAUSE if voiced == 0.0 and i > 0 and label.text[i - 1] in ".?!" else 1.0
 		shown += get_process_delta_time() / (pace * slow)
 		label.visible_characters = mini(total, int(shown))
 		if voiced == 0.0 and label.visible_characters - last >= 3:
@@ -166,6 +171,9 @@ func _type(label: Label, pitch: float, voiced: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not busy:
+		if event is InputEventKey and event.pressed and not event.echo and _button_keys.has(event.physical_keycode):
+			get_viewport().set_input_as_handled()
+			_button_keys[event.physical_keycode].call()
 		return
 	var next := false
 	if event is InputEventMouseButton:
@@ -188,6 +196,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if next and not _choices_panel.visible:
 		get_viewport().set_input_as_handled()
 		if _typing:
+			if _typing == _master_text:
+				hurried = true
 			_typing = null # первое нажатие показывает фразу целиком
 		else:
 			_advance.emit()
@@ -259,6 +269,61 @@ func success(at: Vector2, text := "Без броска") -> void:
 	t.tween_property(_toast, "position:y", _toast.position.y - 14.0, 0.9)
 	t.tween_property(_toast, "modulate:a", 0.0, 0.3)
 	t.tween_callback(_toast.hide)
+
+
+## Свечи Терпения Мастера. Пока не вызвана, их не видно.
+func set_candles(lit: int) -> void:
+	for child in _candles.get_children():
+		child.free()
+	for i in Tuning.CANDLES:
+		var icon := TextureRect.new()
+		icon.texture = Art.texture("ui_patience_candle_lit" if i < lit else "ui_patience_candle_out")
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+		icon.custom_minimum_size = Vector2(22, 43)
+		icon.size_flags_vertical = Control.SIZE_SHRINK_END
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_candles.add_child(icon)
+	_candles.reset_size()
+
+
+func hide_candles() -> void:
+	for child in _candles.get_children():
+		child.free()
+
+
+## Кнопки внизу экрана: [[клавиша, подпись, что вызвать]]. Пустой список убирает их.
+func set_buttons(list: Array) -> void:
+	for child in _buttons.get_children():
+		child.queue_free()
+	_button_keys.clear()
+	for item in list:
+		var b := Button.new()
+		b.text = ("%s  %s" % [OS.get_keycode_string(item[0]), item[1]]).replace("…", "...")
+		b.focus_mode = Control.FOCUS_NONE
+		b.add_theme_font_size_override("font_size", 12)
+		for state in ["font_color", "font_hover_color", "font_pressed_color"]:
+			b.add_theme_color_override(state, INK)
+		b.add_theme_stylebox_override("normal", _flat(PAPER, 6))
+		b.add_theme_stylebox_override("hover", _flat(GOLD, 6))
+		b.add_theme_stylebox_override("pressed", _flat(GOLD, 6))
+		b.pressed.connect(func(): if not busy: item[2].call())
+		_button_keys[item[0]] = item[2]
+		_buttons.add_child(b)
+	_buttons.visible = not list.is_empty()
+
+
+## Короткая надпись, которая всплывает над местом и гаснет.
+func pop(text: String, at: Vector2, color := PAPER) -> void:
+	var l := _label(text, color)
+	l.add_theme_color_override("font_outline_color", NIGHT)
+	l.add_theme_constant_override("outline_size", 4)
+	_root.add_child(l)
+	l.reset_size()
+	l.position = (at - Vector2(l.size.x / 2.0, 0)).round()
+	var t := create_tween()
+	t.tween_property(l, "position:y", l.position.y - 18.0, 0.9)
+	t.tween_property(l, "modulate:a", 0.0, 0.25)
+	t.tween_callback(l.queue_free)
 
 
 # --- Очередь инициативы -----------------------------------------------------
@@ -351,6 +416,15 @@ func _place() -> void:
 	_choices_panel.position = Vector2((s.x - _choices_panel.size.x) / 2.0, s.y - _choices_panel.size.y - 8.0).round()
 	_journal.reset_size()
 	_journal.position = Vector2(s.x - _journal.size.x - 6.0, 6)
+	_buttons.modulate.a = 0.0 if busy else 1.0
+	_hint.modulate.a = 0.0 if _box.visible or _choices_panel.visible else 1.0
+	# Подсказка не залезает на предметы слева и свечи справа.
+	_hint.size = Vector2(maxf(200.0, s.x - 270.0), 0)
+	_hint.position = Vector2((s.x - _hint.size.x) / 2.0, s.y - _hint.size.y - 8.0).round()
+	_buttons.reset_size()
+	_buttons.position = Vector2((s.x - _buttons.size.x) / 2.0, s.y - _buttons.size.y - 8.0).round()
+	_candles.position = Vector2(s.x - _candles.size.x - 8.0, s.y - _candles.size.y - 6.0).round()
+	_candles.modulate.a = 0.0 if _box.visible or _choices_panel.visible and s.x < 720.0 else 1.0
 	var q: Control = _queue_title.get_parent()
 	q.reset_size()
 	q.position = Vector2(6, 6)
@@ -414,7 +488,8 @@ func _build_box() -> void:
 	_box.add_child(row)
 	_box_face = TextureRect.new()
 	_box_face.custom_minimum_size = Vector2(56, 56)
-	_box_face.stretch_mode = TextureRect.STRETCH_SCALE
+	_box_face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_box_face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_box_face.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_box_face.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(_box_face)
@@ -482,8 +557,8 @@ func _build_bag() -> void:
 	_hint.add_theme_color_override("font_outline_color", NIGHT)
 	_hint.add_theme_constant_override("outline_size", 4)
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE, Control.PRESET_MODE_MINSIZE, 8)
-	_hint.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_hint)
 
 
@@ -499,6 +574,16 @@ func _build_queue() -> void:
 	_queue.add_theme_constant_override("separation", 3)
 	col.add_child(_queue)
 	_root.add_child(col)
+
+
+func _build_extras() -> void:
+	_candles.add_theme_constant_override("separation", 0)
+	_candles.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_candles)
+	_buttons.visible = false
+	_buttons.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_buttons.add_theme_constant_override("separation", 8)
+	_root.add_child(_buttons)
 
 
 func _build_toast() -> void:

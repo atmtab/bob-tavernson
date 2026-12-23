@@ -12,6 +12,7 @@ var things := Node2D.new() # всё, что сортируется по глуб
 var props := {} # id -> Sprite2D
 
 var _floor: TileMapLayer
+var _marks: TileMapLayer
 var _walls := {}
 var _blocks := {} # id -> Rect2 в клетках
 var _astar := AStarGrid2D.new()
@@ -21,6 +22,7 @@ func build(path: String) -> void:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
 	size = Vector2i(data.size[0], data.size[1])
 	_floor = _layer(-3, self)
+	_marks = _layer(-2, self)
 	things.y_sort_enabled = true
 	add_child(things)
 	# Угол комнаты занимает одну клетку двумя стенами, поэтому слоёв два.
@@ -33,6 +35,9 @@ func build(path: String) -> void:
 		set_wall(Vector2i(x, 0), data.walls_ne.get(str(x), data.wall_ne))
 	for y in size.y:
 		set_wall(Vector2i(0, y), data.walls_nw.get(str(y), data.wall_nw))
+	for key in data.get("tiles", {}):
+		var at: PackedStringArray = String(key).split(",")
+		set_floor(Vector2i(int(at[0]), int(at[1])), data.tiles[key])
 	for p in data.props:
 		add_prop(p.get("id", ""), p.name, Vector2(p.at[0], p.at[1]), p.get("z", 0), p.get("flat", false))
 		if p.has("block"):
@@ -59,13 +64,29 @@ func remove_prop(id: String) -> void:
 	unblock(id)
 
 
-func set_wall(cell: Vector2i, tile: String) -> void:
-	put_tile(_walls["nw" if tile.ends_with("_nw") else "ne"], cell, tile)
+func set_wall(cell: Vector2i, tile: String, stage := "color") -> void:
+	put_tile(_walls["nw" if tile.ends_with("_nw") else "ne"], cell, tile, stage)
 
 
-func put_tile(layer: TileMapLayer, cell: Vector2i, tile: String) -> void:
+func set_floor(cell: Vector2i, tile: String, stage := "color") -> void:
+	put_tile(_floor, cell, tile, stage)
+
+
+## Метки ходов поверх пола. Пустое имя убирает метку.
+func set_mark(cell: Vector2i, tile: String) -> void:
+	if tile == "":
+		_marks.erase_cell(cell)
+	else:
+		put_tile(_marks, cell, tile)
+
+
+func clear_marks() -> void:
+	_marks.clear()
+
+
+func put_tile(layer: TileMapLayer, cell: Vector2i, tile: String, stage := "color") -> void:
 	var info: Dictionary = Art.manifest.tiles[tile]
-	layer.set_cell(cell, int(info.sources.color), Vector2i(int(info.atlas[0]), int(info.atlas[1])))
+	layer.set_cell(cell, int(info.sources.get(stage, info.sources.color)), Vector2i(int(info.atlas[0]), int(info.atlas[1])))
 
 
 func block(id: String, at: Vector2, half: Vector2) -> void:

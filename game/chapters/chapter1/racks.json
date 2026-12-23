@@ -1,0 +1,150 @@
+{
+ "size": [
+  10,
+  9
+ ],
+ "floor": [
+  "dungeon_floor_0",
+  "dungeon_floor_1",
+  "dungeon_floor_0",
+  "dungeon_floor_2",
+  "dungeon_floor_0",
+  "dungeon_floor_moss",
+  "dungeon_floor_0"
+ ],
+ "wall_ne": "wall_dungeon_ne",
+ "wall_nw": "wall_dungeon_nw",
+ "walls_ne": {
+  "2": "wall_dungeon_torch_blue_ne",
+  "5": "wall_dungeon_cracked_ne",
+  "8": "wall_dungeon_arch_ne"
+ },
+ "walls_nw": {
+  "6": "wall_dungeon_arch_nw",
+  "3": "wall_dungeon_torch_blue_nw",
+  "1": "wall_dungeon_cracked_nw"
+ },
+ "tiles": {
+  "2,2": "dungeon_floor_pantry",
+  "7,5": "dungeon_floor_pantry",
+  "4,7": "dungeon_floor_pantry"
+ },
+ "props": [
+  {
+   "name": "wine_rack_a",
+   "at": [
+    0.8,
+    0.05
+   ],
+   "block": [
+    0.5,
+    0.25
+   ]
+  },
+  {
+   "name": "wine_rack_a",
+   "at": [
+    3.6,
+    0.05
+   ],
+   "block": [
+    0.5,
+    0.25
+   ]
+  },
+  {
+   "name": "wine_rack_a",
+   "at": [
+    4.7,
+    0.05
+   ],
+   "block": [
+    0.5,
+    0.25
+   ]
+  },
+  {
+   "name": "wine_rack_a",
+   "at": [
+    6.3,
+    0.05
+   ],
+   "block": [
+    0.5,
+    0.25
+   ]
+  },
+  {
+   "name": "wine_rack_b",
+   "at": [
+    0.05,
+    4.6
+   ],
+   "block": [
+    0.25,
+    0.5
+   ]
+  },
+  {
+   "name": "wine_rack_a",
+   "at": [
+    3.0,
+    3.4
+   ],
+   "id": "rack",
+   "block": [
+    0.5,
+    0.25
+   ]
+  },
+  {
+   "name": "brazier_blue",
+   "at": [
+    9.2,
+    2.0
+   ],
+   "id": "brazier",
+   "block": [
+    0.25,
+    0.25
+   ]
+  },
+  {
+   "name": "crate",
+   "at": [
+    0.3,
+    7.9
+   ],
+   "id": "potions",
+   "block": [
+    0.35,
+    0.35
+   ]
+  },
+  {
+   "name": "item_potion",
+   "at": [
+    0.35,
+    7.95
+   ],
+   "id": "potion_top",
+   "z": 20
+  },
+  {
+   "name": "coffin_shelf_bones",
+   "at": [
+    8.8,
+    6.2
+   ],
+   "id": "bones"
+  },
+  {
+   "name": "coffin_shelf_bones",
+   "at": [
+    1.2,
+    2.2
+   ],
+   "id": "bones2"
+  }
+ ]
+}

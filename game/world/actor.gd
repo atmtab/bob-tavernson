@@ -4,7 +4,7 @@ extends Node2D
 
 signal arrived
 
-const SPEED := 92.0 # пикселей в секунду
+const SPEED := Tuning.WALK_SPEED
 
 var id := ""
 var facing := "se"
@@ -79,6 +79,25 @@ func freeze(on: bool) -> void:
 		_sprite.play()
 
 
+## Лечь или встать. Поворот ровно на четверть, чтобы пиксели не поплыли.
+func lie(on: bool) -> void:
+	_sprite.rotation = -PI / 2.0 if on else 0.0
+	_sprite.position = Vector2(20, -4) if on else Vector2.ZERO
+
+
+## Прыжок на месте или короткий выпад в сторону цели.
+func hop(height := 14.0, side := Vector2.ZERO) -> void:
+	var t := create_tween()
+	t.tween_property(_sprite, "position", side / 2.0 + Vector2(0, -height), 0.12)
+	t.tween_property(_sprite, "position", side, 0.1)
+	t.tween_property(_sprite, "position", Vector2.ZERO, 0.12)
+	await t.finished
+
+
+func tint(color: Color) -> void:
+	_sprite.modulate = color
+
+
 func is_walking() -> bool:
 	return not _path.is_empty()
 
@@ -115,7 +134,7 @@ func stride(px_dir: Vector2, delta: float) -> void:
 	_step_time += delta
 	if _step_time > 0.3:
 		_step_time = 0.0
-		if id == "bob":
+		if id.begins_with("bob"):
 			Sfx.play("step", -14.0, randf_range(0.9, 1.1))
 
 

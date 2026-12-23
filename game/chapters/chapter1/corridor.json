@@ -1,0 +1,38 @@
+{
+ "size": [
+  16,
+  5
+ ],
+ "floor": [
+  "dungeon_floor_0",
+  "dungeon_floor_1",
+  "dungeon_floor_0",
+  "dungeon_floor_2",
+  "dungeon_floor_0",
+  "dungeon_floor_moss",
+  "dungeon_floor_0"
+ ],
+ "wall_ne": "wall_dungeon_ne",
+ "wall_nw": "wall_dungeon_nw",
+ "walls_ne": {
+  "2": "wall_dungeon_torch_blue_ne",
+  "5": "wall_dungeon_wallpaper_ne",
+  "8": "wall_dungeon_torch_blue_ne",
+  "10": "wall_dungeon_cracked_ne",
+  "11": "wall_dungeon_step_sign_ne",
+  "13": "wall_dungeon_torch_blue_ne",
+  "15": "wall_dungeon_arch_ne"
+ },
+ "walls_nw": {
+  "3": "wall_dungeon_arch_nw",
+  "1": "wall_dungeon_torch_blue_nw"
+ },
+ "tiles": {
+  "12,0": "dungeon_floor_pantry",
+  "12,1": "dungeon_floor_pantry",
+  "12,2": "dungeon_floor_pantry",
+  "12,3": "dungeon_floor_pantry",
+  "12,4": "dungeon_floor_pantry"
+ },
+ "props": []
+}
