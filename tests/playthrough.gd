@@ -1,15 +1,24 @@
 extends Node
 ## Проходит игру сам: ходит по клеткам кликами и нажимает на реплики.
-## Запуск: godot --path . res://tests/playthrough.tscn -- [from=0|1] [stool=0|1|2] [shots=папка]
+## Запуск: godot --path . res://tests/playthrough.tscn -- [from=0..2] [to=0..2] [stool=0|1|2] [shots=папка]
 ## from: с пролога или сразу с главы 1. stool: сесть, показать отряду, пройти мимо.
 
 const PROLOGUE := ["camp", "stranger", "window", "smith", "tap", "smith", "soup", "widow", "bill", "dwarves",
 	"dwarves", "hero", "bottle", "chair", "basin", "chair", "die", "stranger", "ram", "camp", "door"]
 const CHAPTER1 := ["order", "shelf", "rack", "exit", "heroes", "early", "sign", "exit", "stool", "wreck", "exit",
 	"racks", "exit", "left", "right", "white", "mrak", "cart"]
+const CHAPTER2 := ["page10", "stranger", "plan", "elmira", "exit", "cart", "bakery", "bakery", "guido", "guido", "sign", "gate",
+	"dog_front", "page1", "rats", "digger", "barber", "white", "dog_back", "aglaya", "shop", "haggle", "poles", "ladder", "bench",
+	"counter", "ladder", "bench", "counter", "ladder", "bench", "counter", "page5", "exit", "page2", "page3", "page4", "page6",
+	"page7", "page8", "page9", "page11", "page12", "can", "lucien", "tavern", "heroes", "snoskin", "water", "snoskin"]
+
+## Что выбирать, если ответ отличается от второго.
+const ANSWERS := {"Чем заменить огурцы?": 3, "Ворота города. Закрыты.": 0, "Чем закончить забастовку?": 0,
+	"Вдова не отдаёт Люсьена.": 0, "Что подсказать Гвидо?": 2}
 
 var order: Array = []
 var from := 0
+var upto := 9
 var stool := 0
 var asked := 0
 var fight_steps := 0
@@ -31,9 +40,12 @@ func _ready() -> void:
 		var value := arg.get_slice("=", 1)
 		match arg.get_slice("=", 0):
 			"from": from = int(value)
+			"to": upto = int(value)
 			"stool": stool = int(value)
 			"shots": shots = value
-	order = (PROLOGUE if from == 0 else []) + CHAPTER1
+	var chapters := [PROLOGUE, CHAPTER1, CHAPTER2]
+	for i in range(from, mini(upto + 1, chapters.size())):
+		order += chapters[i]
 	Engine.time_scale = 6.0
 	main = load("res://game/main.tscn").instantiate()
 	add_child(main)
@@ -119,6 +131,8 @@ func _choose(title: String) -> void:
 		_key(KEY_1 + from)
 	elif title.begins_with("Табурет"):
 		_key(KEY_1 + stool)
+	elif ANSWERS.has(title):
+		_key(KEY_1 + ANSWERS[title])
 	elif title.begins_with("А можно"):
 		_key(KEY_1 + asked % 3)
 		asked += 1

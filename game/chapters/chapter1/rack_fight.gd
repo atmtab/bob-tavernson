@@ -374,8 +374,8 @@ func _fireball() -> void:
 			f.change(-f.hp)
 			ch.room.unblock(f.key)
 	ch.bob.tint(Color(0.7, 0.66, 0.68))
-	if ch.follower:
-		ch.follower.tint(soot)
+	if ch.followers.has("ТАБУРЕТ"):
+		ch.cast["ТАБУРЕТ"].tint(soot)
 	for id in ["rack"]:
 		if ch.room.props.has(id):
 			ch.room.props[id].modulate = soot

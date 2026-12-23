@@ -1,0 +1,210 @@
+{
+ "size": [
+  8,
+  7
+ ],
+ "floor": [
+  "tavern_floor_0",
+  "tavern_floor_1",
+  "tavern_floor_2"
+ ],
+ "wall_ne": "wall_tavern_ne",
+ "wall_nw": "wall_tavern_nw",
+ "walls_ne": {
+  "3": "wall_tavern_window_ne",
+  "7": "wall_tavern_brace_ne"
+ },
+ "walls_nw": {
+  "2": "wall_tavern_window_nw",
+  "5": "wall_tavern_exit_nw"
+ },
+ "props": [
+  {
+   "name": "bar_left",
+   "at": [
+    1.6,
+    2
+   ],
+   "block": [
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "name": "bar_mid",
+   "at": [
+    2.6,
+    2
+   ],
+   "block": [
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "name": "bar_right",
+   "at": [
+    3.6,
+    2
+   ],
+   "block": [
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "name": "shelf_bottles_a",
+   "at": [
+    1,
+    0
+   ],
+   "block": [
+    0.45,
+    0.15
+   ]
+  },
+  {
+   "name": "shelf_bottles_a",
+   "at": [
+    2,
+    0
+   ],
+   "block": [
+    0.45,
+    0.15
+   ]
+  },
+  {
+   "name": "shelf_bottles_a",
+   "at": [
+    4,
+    0
+   ],
+   "block": [
+    0.45,
+    0.15
+   ]
+  },
+  {
+   "name": "wardrobe",
+   "at": [
+    0.2,
+    4.6
+   ],
+   "block": [
+    0.3,
+    0.4
+   ]
+  },
+  {
+   "name": "pole_10ft",
+   "at": [
+    5.0,
+    0.1
+   ],
+   "id": "pole1",
+   "block": [
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "name": "pole_10ft",
+   "at": [
+    5.25,
+    0.15
+   ],
+   "id": "pole2",
+   "block": [
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "name": "ladder_10ft",
+   "at": [
+    6.0,
+    0.1
+   ],
+   "id": "ladder1",
+   "block": [
+    0.3,
+    0.1
+   ]
+  },
+  {
+   "name": "ladder_10ft",
+   "at": [
+    6.5,
+    0.15
+   ],
+   "id": "ladder2",
+   "block": [
+    0.3,
+    0.1
+   ]
+  },
+  {
+   "name": "table_a",
+   "at": [
+    6.0,
+    3.6
+   ],
+   "id": "bench",
+   "block": [
+    0.4,
+    0.4
+   ]
+  },
+  {
+   "name": "crate",
+   "at": [
+    7.4,
+    0.4
+   ],
+   "block": [
+    0.3,
+    0.3
+   ]
+  },
+  {
+   "name": "sack",
+   "at": [
+    7.3,
+    1.2
+   ],
+   "block": [
+    0.15,
+    0.15
+   ]
+  },
+  {
+   "name": "barrel",
+   "at": [
+    0.4,
+    6.5
+   ],
+   "block": [
+    0.3,
+    0.3
+   ]
+  },
+  {
+   "name": "item_potion",
+   "at": [
+    3.3,
+    2.1
+   ],
+   "id": "potion",
+   "z": 27
+  },
+  {
+   "name": "rug_round",
+   "at": [
+    3.4,
+    4.6
+   ],
+   "flat": true
+  }
+ ]
+}

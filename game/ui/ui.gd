@@ -18,6 +18,9 @@ const PEOPLE := {
 	"ЧЁРНЫЙ ГНОМ": ["dwarf_black", 0.75], "АЛЬДЕБРАНД": ["aldebrand", 0.8], "МРАК": ["mrak", 0.9],
 	"ЛЮСЬЕН": ["lucien", 1.25], "ЭЛЬМИРА": ["elmira", 1.4],
 	"ТАБУРЕТ": ["stool_mimic", 1.7], "СКЕЛЕТ": ["skeleton", 1.05],
+	"ВЕСЫ": ["vesy", 0.95], "ПЕКАРЬ": ["baker", 0.85], "МАРТА": ["marta", 1.3], "АГЛАЯ": ["aglaya", 1.1],
+	"ГВИДО": ["guido", 0.75], "СНОСКИН": ["snoskin", 0.7], "ЗУБЧИК": ["zubchik", 1.6], "НОВИЧОК": ["newbie", 1.3],
+	"ПОЛСОБАКИ": ["dog_front_half", 1.5], "СОБАКА": ["dog", 1.5], "ЛИСТ": ["character_sheet", 1.8],
 }
 
 var busy := false # открыта реплика или выбор
@@ -358,6 +361,18 @@ func hide_queue() -> void:
 
 func set_dark(on: bool) -> void:
 	_fade.modulate.a = 1.0 if on else 0.0
+
+
+## Убрать всё, что осталось от главы, и затемнить экран.
+func reset() -> void:
+	set_dark(true)
+	set_bag([])
+	set_buttons([])
+	set_hint("")
+	hide_prompt()
+	hide_journal()
+	hide_queue()
+	hide_candles()
 
 
 func fade_to(alpha: float, time: float) -> void:

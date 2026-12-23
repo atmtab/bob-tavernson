@@ -2,14 +2,11 @@ class_name Chapter1
 extends Chapter
 ## Глава 1 «Там были огурцы»: первый ярус бывшей кладовки.
 
-signal _go_on
-
 const DIR := "res://game/chapters/chapter1/"
 const PARTY := ["АЛЬДЕБРАНД", "МРАК", "ЛЮСЬЕН", "ЭЛЬМИРА"]
 const SKINS := {"АЛЬДЕБРАНД": "aldebrand", "МРАК": "mrak", "ЛЮСЬЕН": "lucien", "ЭЛЬМИРА": "elmira"}
 
 var calmed := 0
-var _leaving := false
 var _order_asked := 0
 
 
@@ -20,11 +17,8 @@ func _ready() -> void:
 
 
 func _run() -> void:
-	ui.set_dark(true)
 	Sfx.loop("choir", -18.0, 3.0)
-	await ui.card([["Глава 1", 12, GameUI.PAPER], ["Там были огурцы", 24, GameUI.GOLD]], 0.7)
-	await wait(1.4)
-	ui.clear_card()
+	await title_card("Глава 1", "Там были огурцы")
 	await _stairs()
 	await _corridor()
 	await _furniture()
@@ -33,42 +27,9 @@ func _run() -> void:
 	finished.emit()
 
 
-func _give_control() -> bool:
-	return not _leaving
-
-
-## Ждать, пока игрок не уйдёт из комнаты.
-func _until_left() -> void:
-	_leaving = false
-	control = true
-	await _go_on
-
-
-func _leave() -> void:
-	_leaving = true
-	Sfx.play("step", -6.0, 0.8)
-	_go_on.emit()
-
-
 func _party(places: Array, look := "se") -> void:
 	for i in PARTY.size():
 		add_actor(PARTY[i], SKINS[PARTY[i]], places[i], look)
-
-
-func _show(time := 0.7) -> void:
-	_leaving = false
-	await ui.fade_to(0.0, time)
-
-
-func _look(scene: String) -> void:
-	await talk(scene)
-
-
-func _goal(side: Array = []) -> void:
-	var rows := [{"text": "Принести огурцы за четвёртый стол"}]
-	for text in side.slice(-2):
-		rows.append({"text": "Побочное: " + text, "side": true})
-	ui.set_journal("Главное задание", rows)
 
 
 # --- Сцена 1. Носильщик -----------------------------------------------------------
@@ -289,7 +250,7 @@ func _stool() -> void:
 		await talk("stool_sit")
 		bob.stand_up()
 		bob.cell = room.stand_near(stool.cell, stool.cell, 0.9)
-		follower = stool
+		add_follower("ТАБУРЕТ", "stool_mimic")
 		done_without_roll()
 	else:
 		Story.flags["stool"] = "dead"
@@ -415,7 +376,7 @@ func _absence() -> void:
 	await wait(4.5)
 	await _whiten()
 	await talk("whiteness")
-	if follower:
+	if followers.has("ТАБУРЕТ"):
 		await talk("stool_fork")
 	for i in [0, 2, 3]:
 		var to: Vector2 = [Vector2(1.6, 7.0), Vector2.ZERO, Vector2(2.6, 7.0), Vector2(0.8, 6.4)][i]
@@ -481,4 +442,3 @@ func _ride_home() -> void:
 	await wait(2.0)
 	await ui.fade_to(1.0, 1.4)
 	Sfx.stop_all()
-	Story.save()

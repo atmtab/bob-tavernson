@@ -10,17 +10,26 @@ const BODY := 0.2 # половина ширины идущего, в клетк�
 var size := Vector2i.ZERO
 var things := Node2D.new() # всё, что сортируется по глубине
 var props := {} # id -> Sprite2D
+var houses: Array[Sprite2D] = [] # высокие дома, за которыми может скрыться Боб
+var background := GameUI.NIGHT
 
+var _paper: TileMapLayer # белый лист под карандашными клетками, они прозрачны
 var _floor: TileMapLayer
 var _marks: TileMapLayer
 var _walls := {}
 var _blocks := {} # id -> Rect2 в клетках
 var _astar := AStarGrid2D.new()
+var _stale := true # препятствия изменились, сетку пути надо пересчитать
+var _tiles := {} # клетка -> имя тайла, чтобы менять ей стадию Белизны
+var _wall_tiles := {"ne": {}, "nw": {}}
+var _all_props: Array[Sprite2D] = []
 
 
 func build(path: String) -> void:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
 	size = Vector2i(data.size[0], data.size[1])
+	background = Color(data.get("background", GameUI.NIGHT.to_html()))
+	_paper = _layer(-4, self)
 	_floor = _layer(-3, self)
 	_marks = _layer(-2, self)
 	things.y_sort_enabled = true
@@ -30,7 +39,7 @@ func build(path: String) -> void:
 	var variants: Array = data.floor
 	for x in size.x:
 		for y in size.y:
-			put_tile(_floor, Vector2i(x, y), variants[(x * 7 + y * 5 + x * y) % variants.size()])
+			set_floor(Vector2i(x, y), variants[(x * 7 + y * 5 + x * y) % variants.size()])
 	for x in size.x:
 		set_wall(Vector2i(x, 0), data.walls_ne.get(str(x), data.wall_ne))
 	for y in size.y:
@@ -52,6 +61,11 @@ func add_prop(id: String, prop: String, at: Vector2, z := 0.0, flat := false) ->
 	if flat:
 		node.z_index = -1
 	things.add_child(node)
+	node.set_meta("cell", at)
+	node.set_meta("name", prop)
+	_all_props.append(node)
+	if prop.begins_with("house_"):
+		houses.append(node)
 	if id != "":
 		props[id] = node
 	return node
@@ -59,17 +73,65 @@ func add_prop(id: String, prop: String, at: Vector2, z := 0.0, flat := false) ->
 
 func remove_prop(id: String) -> void:
 	if props.has(id):
+		_all_props.erase(props[id])
+		houses.erase(props[id])
 		props[id].queue_free()
 		props.erase(id)
 	unblock(id)
 
 
 func set_wall(cell: Vector2i, tile: String, stage := "color") -> void:
-	put_tile(_walls["nw" if tile.ends_with("_nw") else "ne"], cell, tile, stage)
+	if tile == "":
+		return
+	var side := "nw" if tile.ends_with("_nw") else "ne"
+	_wall_tiles[side][cell] = tile
+	put_tile(_walls[side], cell, tile, stage)
 
 
 func set_floor(cell: Vector2i, tile: String, stage := "color") -> void:
+	_tiles[cell] = tile
 	put_tile(_floor, cell, tile, stage)
+
+
+## Перевести часть комнаты на стадию Белизны: color, faded, pencil или white.
+func whiten(area: Rect2i, stage: String) -> void:
+	for x in range(area.position.x, area.end.x):
+		for y in range(area.position.y, area.end.y):
+			whiten_cell(Vector2i(x, y), stage)
+	for node in _all_props:
+		if area.has_point(Vector2i((node.get_meta("cell") as Vector2).round())):
+			set_stage(node, stage)
+
+
+func whiten_cell(cell: Vector2i, stage: String) -> void:
+	if not _tiles.has(cell):
+		return
+	if stage == "pencil":
+		put_tile(_paper, cell, "white_grid")
+	else:
+		_paper.erase_cell(cell)
+	if stage == "white":
+		put_tile(_floor, cell, "white_grid")
+	else:
+		put_tile(_floor, cell, _tiles[cell], stage)
+	for side in _walls:
+		if _wall_tiles[side].has(cell):
+			if stage == "white":
+				_walls[side].erase_cell(cell)
+			else:
+				put_tile(_walls[side], cell, _wall_tiles[side][cell], stage)
+
+
+func set_stage(node: Sprite2D, stage: String) -> void:
+	node.visible = stage != "white"
+	var info: Dictionary = Art.manifest.sprites[node.get_meta("name")]
+	if info.staged and stage != "white":
+		var sheet: Texture2D = load("res://assets/%s/%s_%s.png" % [info.group, info.group, stage])
+		if node.texture is AtlasTexture:
+			node.texture = node.texture.duplicate()
+			node.texture.atlas = sheet
+		else:
+			node.texture = sheet
 
 
 ## Метки ходов поверх пола. Пустое имя убирает метку.
@@ -91,21 +153,23 @@ func put_tile(layer: TileMapLayer, cell: Vector2i, tile: String, stage := "color
 
 func block(id: String, at: Vector2, half: Vector2) -> void:
 	_blocks[id] = _rect(at, half)
-	_rebuild()
+	_stale = true
 
 
 func unblock(id: String) -> void:
 	if _blocks.erase(id):
-		_rebuild()
+		_stale = true
 
 
 func free_at(cell: Vector2) -> bool:
+	_refresh()
 	var id := _sub(cell)
 	return _astar.is_in_boundsv(id) and not _astar.is_point_solid(id)
 
 
 ## Ближайшее место, где можно встать, не дальше reach от цели.
 func stand_near(target: Vector2, from: Vector2, reach: float) -> Vector2:
+	_refresh()
 	var best := Vector2.INF
 	var best_cost := INF
 	var region := _astar.region
@@ -126,6 +190,7 @@ func stand_near(target: Vector2, from: Vector2, reach: float) -> Vector2:
 
 
 func path(from: Vector2, to: Vector2) -> Array[Vector2]:
+	_refresh()
 	var out: Array[Vector2] = []
 	for id in _astar.get_id_path(_nearest_free(from), _nearest_free(to)):
 		out.append(_center(id))
@@ -150,7 +215,13 @@ func _nearest_free(cell: Vector2) -> Vector2i:
 	return best
 
 
+func _refresh() -> void:
+	if _stale:
+		_rebuild()
+
+
 func _rebuild() -> void:
+	_stale = false
 	_astar.region = Rect2i(Vector2i.ZERO, size * SUB)
 	_astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	_astar.update()

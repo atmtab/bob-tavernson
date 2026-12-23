@@ -3,6 +3,7 @@ extends Node
 ## Общее для всех глав: управление Бобом, камера, точки взаимодействия, реплики.
 
 signal finished
+signal _go_on
 
 var ui: GameUI
 var room := Room.new()
@@ -15,7 +16,9 @@ var voice_dir := "" # папка с записями: сцена_номер.ogg
 var control := false # игрок управляет Бобом
 var no_roll := 0 # сколько дел удалось без броска
 
-var follower: Actor # идёт следом за Бобом
+var followers := {} # имя -> [облик, отставание]: идут следом за Бобом
+
+var _leaving := false # из комнаты уже уходят, управление не возвращать
 
 var _focus: Node2D
 var _follow_wait := 0.0
@@ -117,16 +120,73 @@ func enter(file: String, at: Vector2, look := "se", skin := "bob") -> void:
 	add_child(room)
 	move_child(room, 0)
 	room.build(file)
+	RenderingServer.set_default_clear_color(room.background)
 	bob = add_actor("БОБ", skin, at, look, false, false)
-	var had_follower := follower != null
-	follower = null
-	if had_follower:
-		add_follower()
+	for key in followers:
+		_spawn_follower(key)
 	camera.remove_meta("at")
 
 
-func add_follower() -> void:
-	follower = add_actor("ТАБУРЕТ", "stool_mimic", bob.cell + Vector2(-0.6, 0.5), "se", false, false)
+## Взять в спутники. Если персонаж уже в комнате, он пойдёт с того места, где стоит.
+func add_follower(key: String, skin: String, gap := 1.3) -> void:
+	followers[key] = [skin, gap]
+	if cast.has(key):
+		room.unblock(key)
+	else:
+		_spawn_follower(key)
+
+
+func remove_follower(key: String) -> void:
+	followers.erase(key)
+
+
+func _spawn_follower(key: String) -> void:
+	var at := room.stand_near(bob.cell, bob.cell, 0.5 + followers[key][1] * 0.5)
+	for other in [Vector2(-0.6, 0.5), Vector2(0.6, 0.6), Vector2(-0.9, -0.4), Vector2(0.2, 1.1), Vector2(-1.2, 0.6)]:
+		var c: Vector2 = bob.cell + other
+		if room.free_at(c) and not cast.values().any(func(a: Actor): return a.cell.distance_to(c) < 0.45):
+			at = c
+			break
+	add_actor(key, followers[key][0], at, bob.facing, false, false)
+
+
+# --- Комнаты по очереди ------------------------------------------------------
+
+## Ждать, пока игрок не уйдёт из комнаты.
+func _until_left() -> void:
+	_leaving = false
+	control = true
+	await _go_on
+
+
+func _leave() -> void:
+	_leaving = true
+	Sfx.play("step", -6.0, 0.8)
+	_go_on.emit()
+
+
+func _show(time := 0.7) -> void:
+	_leaving = false
+	await ui.fade_to(0.0, time)
+
+
+func _look(scene: String) -> void:
+	await talk(scene)
+
+
+func _goal(side: Array = []) -> void:
+	var rows := [{"text": "Принести огурцы за четвёртый стол"}]
+	for text in side.slice(-2):
+		rows.append({"text": "Побочное: " + text, "side": true})
+	ui.set_journal("Главное задание", rows)
+
+
+## Название главы на тёмном экране.
+func title_card(number: String, title: String) -> void:
+	ui.set_dark(true)
+	await ui.card([[number, 12, GameUI.PAPER], [title, 24, GameUI.GOLD]], 0.7)
+	await wait(1.4)
+	ui.clear_card()
 
 
 func focus(node: Node2D) -> void:
@@ -171,7 +231,8 @@ func _process(delta: float) -> void:
 	if _mark:
 		_mark_time += delta
 		_mark.offset.y = -24.0 - _mark.get_meta("h") - roundf(absf(sin(_mark_time * 3.0)) * 5.0)
-	_move_follower(delta)
+	_move_followers(delta)
+	_see_through()
 	if not control or ui.busy or bob == null:
 		return
 	_rest -= delta
@@ -183,16 +244,30 @@ func _process(delta: float) -> void:
 		ui.hide_prompt()
 
 
-func _move_follower(delta: float) -> void:
+func _move_followers(delta: float) -> void:
 	_follow_wait -= delta
-	if follower == null or bob == null or _follow_wait > 0.0:
+	if bob == null or _follow_wait > 0.0:
 		return
 	_follow_wait = 0.35
-	if follower.cell.distance_to(bob.cell) > 1.3:
-		var points := room.path(follower.cell, bob.cell)
-		points.resize(maxi(0, points.size() - 3))
+	for key in followers:
+		var actor: Actor = cast.get(key)
+		var gap: float = followers[key][1]
+		if actor == null or not actor.visible or actor.cell.distance_to(bob.cell) <= gap:
+			continue
+		var points := room.path(actor.cell, bob.cell)
+		points.resize(maxi(0, points.size() - int(gap * 2.5)))
 		if not points.is_empty():
-			follower.follow(points)
+			actor.follow(points)
+
+
+## Дом, за которым стоит Боб, становится полупрозрачным.
+func _see_through() -> void:
+	if bob == null:
+		return
+	for node: Sprite2D in room.houses:
+		var area := Rect2(node.position + node.offset, node.region_rect.size)
+		var behind := bob.position.y < node.position.y and area.has_point(bob.position - Vector2(0, 14))
+		node.modulate.a = move_toward(node.modulate.a, 0.35 if behind else 1.0, 0.08)
 
 
 func _walk_by_keys(delta: float) -> void:
@@ -292,7 +367,7 @@ func _use(s: Hotspot) -> void:
 
 ## Главы могут не вернуть управление, если сюжет пошёл дальше.
 func _give_control() -> bool:
-	return true
+	return not _leaving
 
 
 func _move_camera(delta: float) -> void:
