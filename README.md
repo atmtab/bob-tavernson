@@ -16,7 +16,7 @@
 mkdir -p export/web && godot --headless --path . --import && godot --headless --path . --export-release Web export/web/index.html
 ```
 
-Нужны шаблоны экспорта той же версии Godot. Папку `export/web` надо открывать через веб-сервер, например `python3 -m http.server -d export/web`. С диска браузер игру не запустит.
+Нужны шаблоны экспорта той же версии Godot. Папку `export/web` надо открывать через веб-сервер, например `python3 -m http.server -d export/web`. С диска браузер игру не запустит. Для ссылки на claude.ai сборку готовит `tools/pack_for_link.py`.
 
 ### Проверка
 

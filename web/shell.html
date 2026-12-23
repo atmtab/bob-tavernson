@@ -24,9 +24,18 @@ const load = document.getElementById('load'), text = document.getElementById('te
 const fail = (why) => { load.style.display = 'grid'; text.textContent = 'Игра не запустилась: ' + why; };
 const missing = Engine.getMissingFeatures({threads: $GODOT_THREADS_ENABLED});
 if (missing.length) fail(missing.join(', '));
-else new Engine($GODOT_CONFIG).startGame({
-	onProgress(now, total) { fill.style.width = (total ? Math.min(100, now / total * 100) : 50) + '%'; },
-}).then(() => { load.style.display = 'none'; document.getElementById('canvas').focus(); }, (e) => fail(e.message || e));
+else {
+	const engine = new Engine($GODOT_CONFIG);
+	const onProgress = (now, total) => { fill.style.width = (total ? Math.min(100, now / total * 100) : 50) + '%'; };
+	// Обычная сборка грузит index.pck сама. Там, где .pck не отдают, его содержимое лежит в pack.js.
+	const start = window.BOB_PACK
+		? Promise.all([
+			engine.init('index'),
+			engine.preloadFile(Uint8Array.from(atob(window.BOB_PACK), (c) => c.charCodeAt(0)).buffer, 'index.pck'),
+		]).then(() => engine.start({args: ['--main-pack', 'index.pck'], onProgress}))
+		: engine.startGame({onProgress});
+	start.then(() => { load.style.display = 'none'; document.getElementById('canvas').focus(); }, (e) => fail(e.message || e));
+}
 }
 </script>
 </body>
