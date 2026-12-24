@@ -24,7 +24,7 @@ mkdir -p export/web && godot --headless --path . --import && godot --headless --
 python3 tools/pack_for_cloudflare.py export/web export/cloudflare && npx wrangler deploy
 ```
 
-Cloudflare не принимает файлы больше 25 МиБ, поэтому скрипт режет `index.wasm` на части, а страница склеивает их при загрузке. Перед первой публикацией нужен вход: `npx wrangler login`.
+Cloudflare не принимает файлы больше 25 МиБ, поэтому скрипт режет `index.wasm`, а при необходимости и `index.pck`, на части, а страница склеивает их при загрузке. Перед первой публикацией нужен вход: `npx wrangler login`.
 
 ### Бета-тест
 
