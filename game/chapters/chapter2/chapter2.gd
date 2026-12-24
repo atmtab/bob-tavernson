@@ -27,6 +27,7 @@ var _trade := 0 # шаг торговли: купить, разобрать, п�
 func _ready() -> void:
 	super()
 	book = ScriptBook.new(DIR + "dialogue.txt")
+	voice_dir = DIR + "voice/"
 	_run.call_deferred()
 
 
