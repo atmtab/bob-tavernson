@@ -13,6 +13,7 @@ var _order_asked := 0
 func _ready() -> void:
 	super()
 	book = ScriptBook.new(DIR + "dialogue.txt")
+	voice_dir = DIR + "voice/"
 	_run.call_deferred()
 
 
